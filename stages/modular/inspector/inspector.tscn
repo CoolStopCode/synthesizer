@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://dn5dkawkq887m"]
+
+[ext_resource type="Script" uid="uid://dgh2u7vj7uju8" path="res://stages/modular/inspector/modular_inspector.gd" id="1_prq8l"]
+[ext_resource type="PackedScene" uid="uid://c6dcmfrm4mrdl" path="res://elements/box/box.tscn" id="2_t2sq7"]
+[ext_resource type="Resource" uid="uid://dpe5vb2y0dxiy" path="res://assets/box_palettes/outline.tres" id="3_nguqt"]
+[ext_resource type="Resource" uid="uid://dtv20xpa11db4" path="res://assets/box_shapes/square.tres" id="4_aupaa"]
+[ext_resource type="PackedScene" uid="uid://d1dur1mr3sxqh" path="res://elements/icon_button/icon_button.tscn" id="5_ofifv"]
+[ext_resource type="Texture2D" uid="uid://c0k7xxylanvda" path="res://assets/icons/6x6/trash.png" id="6_75p40"]
+[ext_resource type="Resource" uid="uid://csuctiqv1v75o" path="res://assets/icon_button_palettes/red.tres" id="7_vlhkv"]
+[ext_resource type="Resource" uid="uid://cjsydqa4sijte" path="res://assets/icon_button_shapes/square.tres" id="8_pes3i"]
+[ext_resource type="Texture2D" uid="uid://h6gp6njuwid3" path="res://assets/icons/6x6/info.png" id="9_a63l3"]
+[ext_resource type="Resource" uid="uid://r7afye83c83m" path="res://assets/icon_button_palettes/light_gray.tres" id="10_vxf2t"]
+[ext_resource type="LabelSettings" uid="uid://d0kws5alkuuv1" path="res://assets/fonts/synmin.tres" id="11_ldbw8"]
+
+[node name="inspector" type="Control" unique_id=1729983695]
+z_index = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 48.0
+offset_bottom = 32.0
+script = ExtResource("1_prq8l")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1345133268]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.85490197)
+
+[node name="outline1" parent="." unique_id=1459495440 instance=ExtResource("2_t2sq7")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+palette = ExtResource("3_nguqt")
+shape = ExtResource("4_aupaa")
+
+[node name="delete" parent="." unique_id=1808281601 instance=ExtResource("5_ofifv")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -6.0
+offset_right = -1.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+icon = ExtResource("6_75p40")
+palette = ExtResource("7_vlhkv")
+shape = ExtResource("8_pes3i")
+
+[node name="info" parent="." unique_id=1860557168 instance=ExtResource("5_ofifv")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 1.0
+offset_top = -6.0
+offset_right = 13.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+icon = ExtResource("9_a63l3")
+palette = ExtResource("10_vxf2t")
+shape = ExtResource("8_pes3i")
+
+[node name="name" type="Label" parent="." unique_id=1269789809]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 3.0
+offset_bottom = 8.0
+grow_horizontal = 2
+text = "oscillator"
+label_settings = ExtResource("11_ldbw8")
+horizontal_alignment = 1

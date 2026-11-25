@@ -5,6 +5,9 @@ extends Control
 @export var parameters : Array[ModularParameterElement]
 @export var outputs : Array[ModularOutputElement]
 
+@export_group("private")
+@export var inspector_node : ModularInspector
+
 func get_parameter_values() -> Array[float]:
 	var parameter_values : Array[float]
 	

@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://d2twykyfktbfw"]
 
 [ext_resource type="Script" uid="uid://clcjwkix84nu6" path="res://stages/modular/modular_stage.gd" id="1_3r4wd"]
-[ext_resource type="PackedScene" uid="uid://4rcj7ugomg28" path="res://stages/modular/modules/input/modular_input_module.tscn" id="2_qmg6p"]
-[ext_resource type="PackedScene" uid="uid://b0h8hrnp8s3sh" path="res://stages/modular/modules/output/modular_output_module.tscn" id="3_hft8a"]
-[ext_resource type="PackedScene" uid="uid://dd2v3d2iuvt6" path="res://stages/modular/modules/oscillator/modular_oscillator_module.tscn" id="4_p8yu3"]
-[ext_resource type="PackedScene" uid="uid://03uv8urr5sbc" path="res://stages/modular/modules/envelope/modular_envelope_module.tscn" id="5_babmn"]
-[ext_resource type="PackedScene" uid="uid://xtatgx378c10" path="res://stages/modular/modules/arithmetic/modular_arithmetic_module.tscn" id="6_ww3cs"]
+[ext_resource type="PackedScene" uid="uid://4rcj7ugomg28" path="res://stages/modular/modules/input/input_module.tscn" id="2_qmg6p"]
+[ext_resource type="PackedScene" uid="uid://b0h8hrnp8s3sh" path="res://stages/modular/modules/output/output_module.tscn" id="3_hft8a"]
+[ext_resource type="PackedScene" uid="uid://dd2v3d2iuvt6" path="res://stages/modular/modules/oscillator/oscillator_module.tscn" id="4_p8yu3"]
+[ext_resource type="PackedScene" uid="uid://03uv8urr5sbc" path="res://stages/modular/modules/envelope/envelope_module.tscn" id="5_babmn"]
+[ext_resource type="PackedScene" uid="uid://xtatgx378c10" path="res://stages/modular/modules/arithmetic/arithmetic_module.tscn" id="6_ww3cs"]
 [ext_resource type="PackedScene" uid="uid://bd0ehapjlqsn1" path="res://stages/modular/layout/modular_layout.tscn" id="7_7ofq1"]
 [ext_resource type="PackedScene" uid="uid://c5v4ea8mmtaid" path="res://elements/hold_button/hold_button.tscn" id="8_hasmv"]
 [ext_resource type="Texture2D" uid="uid://duno46brgdjkt" path="res://assets/icons/6x6/folder.png" id="9_0f22e"]
@@ -17,7 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://501mtcwdmb6l" path="res://stages/modular/background.png" id="15_vpbsi"]
 [ext_resource type="Resource" uid="uid://cu8s83dh64jqf" path="res://assets/icon_button_shapes/round.tres" id="15_ww3cs"]
 
-[node name="modular_stage" type="Control" unique_id=1342845703 node_paths=PackedStringArray("top_node", "center_node")]
+[node name="modular_stage" type="Control" unique_id=1342845703 node_paths=PackedStringArray("center_node")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -36,7 +36,6 @@ module_bindings = Dictionary[int, PackedScene]({
 6: null,
 7: ExtResource("6_ww3cs")
 })
-top_node = NodePath("")
 center_node = NodePath("workspace")
 layout_scene = ExtResource("7_7ofq1")
 

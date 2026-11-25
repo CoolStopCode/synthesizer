@@ -20,8 +20,9 @@
 [ext_resource type="Resource" uid="uid://di1tokpfsdjrt" path="res://assets/icon_palettes/dark_gray.tres" id="17_vbqc0"]
 [ext_resource type="Texture2D" uid="uid://bbqjieuoxg4pq" path="res://assets/icons/6x6/equals.png" id="18_ol42g"]
 [ext_resource type="Resource" uid="uid://svuq6hk23vta" path="res://assets/icon_shapes/shape.tres" id="19_ok2wu"]
+[ext_resource type="PackedScene" uid="uid://dn5dkawkq887m" path="res://stages/modular/inspector/inspector.tscn" id="21_f5mpt"]
 
-[node name="modular_arithmetic_module" type="Control" unique_id=763916784 node_paths=PackedStringArray("parameters", "outputs")]
+[node name="modular_arithmetic_module" type="Control" unique_id=763916784 node_paths=PackedStringArray("parameters", "outputs", "inspector_node")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 56.0
@@ -30,6 +31,7 @@ script = ExtResource("1_cdra5")
 id = 7
 parameters = [NodePath("operand_a"), NodePath("operand_b"), NodePath("operation")]
 outputs = [NodePath("result")]
+inspector_node = NodePath("inspector")
 
 [node name="background" parent="." unique_id=1459495440 instance=ExtResource("2_vbqc0")]
 layout_mode = 1
@@ -42,16 +44,6 @@ grow_horizontal = 2
 grow_vertical = 2
 palette = ExtResource("3_k5jjj")
 shape = ExtResource("4_q300q")
-
-[node name="operation" parent="." unique_id=2036377758 instance=ExtResource("4_iqcw7")]
-layout_mode = 1
-offset_left = 12.0
-offset_top = 2.0
-offset_right = 24.0
-icons = Array[Texture]([ExtResource("6_jgy5v"), ExtResource("7_v5c3h"), ExtResource("8_tp6yk"), ExtResource("9_yn1pf")])
-tooltip = "Operation"
-palette = ExtResource("10_j602q")
-shape = ExtResource("11_k5jjj")
 
 [node name="operand_a" parent="." unique_id=2021418910 instance=ExtResource("5_yvd3p")]
 layout_mode = 0
@@ -71,6 +63,16 @@ offset_bottom = 13.0
 palette = ExtResource("13_k5jjj")
 shape = ExtResource("14_vbqc0")
 
+[node name="operation" parent="." unique_id=2036377758 instance=ExtResource("4_iqcw7")]
+layout_mode = 1
+offset_left = 12.0
+offset_top = 2.0
+offset_right = 24.0
+icons = Array[Texture]([ExtResource("6_jgy5v"), ExtResource("7_v5c3h"), ExtResource("8_tp6yk"), ExtResource("9_yn1pf")])
+tooltip = "Operation"
+palette = ExtResource("10_j602q")
+shape = ExtResource("11_k5jjj")
+
 [node name="result" parent="." unique_id=8079301 instance=ExtResource("6_ix13h")]
 layout_mode = 0
 offset_left = 44.0
@@ -89,3 +91,13 @@ offset_bottom = 11.0
 icon = ExtResource("18_ol42g")
 palette = ExtResource("17_vbqc0")
 shape = ExtResource("19_ok2wu")
+
+[node name="inspector" parent="." unique_id=1729983695 instance=ExtResource("21_f5mpt")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2

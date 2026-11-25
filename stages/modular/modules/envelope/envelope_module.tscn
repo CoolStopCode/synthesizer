@@ -19,8 +19,9 @@
 [ext_resource type="PackedScene" uid="uid://5k7h115onybd" path="res://stages/modular/parameters/value/modular_value.tscn" id="14_s6su1"]
 [ext_resource type="Resource" uid="uid://svuq6hk23vta" path="res://assets/icon_shapes/shape.tres" id="15_teq7v"]
 [ext_resource type="PackedScene" uid="uid://cdxxrvhageo6i" path="res://stages/modular/parameters/ports/output/modular_output.tscn" id="15_xanbv"]
+[ext_resource type="PackedScene" uid="uid://dn5dkawkq887m" path="res://stages/modular/inspector/inspector.tscn" id="20_3l4ye"]
 
-[node name="modular_envelope_module" type="Control" unique_id=1796839355 node_paths=PackedStringArray("parameters", "outputs")]
+[node name="modular_envelope_module" type="Control" unique_id=1796839355 node_paths=PackedStringArray("parameters", "outputs", "inspector_node")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 72.0
@@ -29,6 +30,7 @@ script = ExtResource("1_fdm81")
 id = 4
 parameters = [NodePath("gate"), null, null, null, null, null, NodePath("a"), NodePath("d"), NodePath("s"), NodePath("r"), NodePath("attack_curve"), NodePath("decay_curve"), NodePath("release_curve"), NodePath("reset")]
 outputs = [NodePath("power")]
+inspector_node = NodePath("inspector")
 
 [node name="background2" parent="." unique_id=1459495440 instance=ExtResource("2_2ei1k")]
 layout_mode = 1
@@ -169,3 +171,13 @@ offset_bottom = 26.0
 icon = ExtResource("9_ook4t")
 palette = ExtResource("13_sca0e")
 shape = ExtResource("15_teq7v")
+
+[node name="inspector" parent="." unique_id=1729983695 instance=ExtResource("20_3l4ye")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2

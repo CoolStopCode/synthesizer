@@ -43,15 +43,17 @@ func get_new_module_position(new_module : ModularModule) -> Vector2:
 	return best_position
 
 func is_module_rect_in_valid_position(module_rect : Rect2) -> bool:
-	#if not get_rect().grow(0.00001).encloses(module_rect): return false
-	
 	for module in modules:
 		if module.get_rect().intersects(module_rect): return false
 	
 	return true
 
-func get_module(module_index : int) -> ModularModule:
-	return modules[module_index]
+func get_module_at(mouse_position : Vector2) -> ModularModule:
+	for module in modules:
+		if module.get_global_rect().has_point(mouse_position):
+			return module
+	
+	return null
 
 func get_all_ports() -> Array[ModularPortElement]:
 	var ports : Array[ModularPortElement]

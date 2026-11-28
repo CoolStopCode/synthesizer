@@ -7,35 +7,50 @@ extends Control
 func _input(event: InputEvent) -> void:
 	if not event is InputEventScreenTouch: return
 	
-	var closest_port := modules_layer.closest_port_to(event.position)
+	var closest_port : ModularPortElement = modules_layer.closest_port_to(event.position)
+	var closest_port_valid : bool         = closest_port != null and closest_port.in_click_radius(event.position)
+	var clicked_module : ModularModule    = modules_layer.get_module_at(event.position)
+	var clicked_module_valid : bool       = clicked_module != null
 	
 	if event.is_pressed():
-		if closest_port == null:
-			return
+		if closest_port_valid:
+			
+			if clicked_module_valid:
+				if clicked_module.is_inspector_open():
+					return
+			
+			if closest_port.has_connection():
+				var opposite : ModularPortElement
+				if closest_port is ModularInputElement:
+					opposite = closest_port.connection.output
+				else:
+					opposite = closest_port.connection.input
+				
+				closest_port.connection.dragging = true
+				closest_port.connection.disconnect_port(closest_port)
+				
+				modules_layer.start_highlight_from(opposite)
+				
+				return
 		
-		if not closest_port.in_click_radius(event.position):
-			return
-		
-		if closest_port.has_connection():
-			var opposite : ModularPortElement
-			if closest_port is ModularInputElement:
-				opposite = closest_port.connection.output
+			if not closest_port.can_create_connection:
+				closest_port.pressed.emit(event)
+				return
+			
+			modules_layer.start_highlight_from(closest_port)
+			connections_layer.create_dragging_connection(closest_port, event.index)
+			
+		elif clicked_module_valid:
+			
+			if clicked_module.is_inspector_open():
+				pass
 			else:
-				opposite = closest_port.connection.input
+				clicked_module.open_inspector()
 			
-			closest_port.connection.dragging = true
-			closest_port.connection.disconnect_port(closest_port)
+		else:
 			
-			modules_layer.start_highlight_from(opposite)
+			pass # New module menu
 			
-			return
-		
-		if not closest_port.can_create_connection:
-			closest_port.pressed.emit(event)
-			return
-		
-		modules_layer.start_highlight_from(closest_port)
-		connections_layer.create_dragging_connection(closest_port, event.index)
 	
 	if not event.is_pressed():
 		if closest_port == null:

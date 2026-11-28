@@ -15,14 +15,16 @@
 [ext_resource type="PackedScene" uid="uid://cdxxrvhageo6i" path="res://stages/modular/parameters/ports/output/modular_output.tscn" id="11_y86pf"]
 [ext_resource type="PackedScene" uid="uid://cvda00jw2nwgn" path="res://elements/icon/icon.tscn" id="12_42wgl"]
 [ext_resource type="Resource" uid="uid://svuq6hk23vta" path="res://assets/icon_shapes/shape.tres" id="13_rchai"]
+[ext_resource type="PackedScene" uid="uid://dn5dkawkq887m" path="res://stages/modular/inspector/inspector.tscn" id="16_7trmj"]
 
-[node name="modular_input_module" type="Control" unique_id=388998138 node_paths=PackedStringArray("outputs")]
+[node name="modular_input_module" type="Control" unique_id=388998138 node_paths=PackedStringArray("outputs", "inspector_node")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 24.0
 offset_bottom = 44.0
 script = ExtResource("1_t02kl")
 outputs = [NodePath("frequency"), NodePath("pressed")]
+inspector_node = NodePath("inspector")
 
 [node name="background2" parent="." unique_id=1459495440 instance=ExtResource("2_bcwtg")]
 layout_mode = 1
@@ -134,3 +136,14 @@ offset_bottom = 42.0
 icon = ExtResource("10_qjkd8")
 palette = ExtResource("3_t02kl")
 shape = ExtResource("13_rchai")
+
+[node name="inspector" parent="." unique_id=1729983695 instance=ExtResource("16_7trmj")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2

@@ -9,3 +9,6 @@ func set_value(_value : float) -> void:
 
 func update() -> void:
 	pass
+
+func contains_point(point : Vector2):
+	return false

@@ -17,6 +17,19 @@ func open_inspector() -> void:
 func close_inspector() -> void:
 	inspector_node.hide()
 
+func get_parameter_at(point : Vector2) -> ModularParameterElement:
+	for parameter in parameters:
+		if parameter == null: continue
+		if parameter.contains_point(point):
+			return parameter
+	
+	for output in outputs:
+		if output == null: continue
+		if output.contains_point(point):
+			return output
+	
+	return null
+
 func get_parameter_values() -> Array[float]:
 	var parameter_values : Array[float]
 	

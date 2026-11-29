@@ -3,13 +3,6 @@ extends Control
 
 @export var modules : Array[ModularModule]
 
-func create_new_module(module_scene : PackedScene) -> ModularModule:
-	var module_instance : ModularModule = module_scene.instantiate()
-	module_instance.position = get_new_module_position(module_instance)
-	add_child(module_instance)
-	modules.append(module_instance)
-	return module_instance
-
 func create_module_at(module_scene : PackedScene, module_position : Vector2) -> ModularModule:
 	var module_instance : ModularModule = create_module(module_scene)
 	module_instance.position = module_position
@@ -21,36 +14,9 @@ func create_module(module_scene : PackedScene) -> ModularModule:
 	modules.append(module_instance)
 	return module_instance
 
-func get_new_module_position(new_module : ModularModule) -> Vector2:
-	var candidate_positions : Array[Vector2]
-	candidate_positions.append(Vector2(0, 0))
+func get_module_at(point : Vector2) -> ModularModule:
 	for module in modules:
-		if module == new_module: continue
-		candidate_positions.append(module.position + Vector2(module.size.x, 0            ))
-		candidate_positions.append(module.position + Vector2(0            , module.size.y))
-		candidate_positions.append(module.position + Vector2(module.size.x, module.size.y))
-	
-	var best_position := Vector2.INF
-	for candidate_position in candidate_positions:
-		var candidate_rect := Rect2(candidate_position, new_module.size)
-		if not is_module_rect_in_valid_position(candidate_rect): continue
-		
-		var candidate_distance := candidate_position.distance_to(Vector2(0, 0))
-		var best_distance      := best_position     .distance_to(Vector2(0, 0))
-		if candidate_distance < best_distance:
-			best_position = candidate_position
-	
-	return best_position
-
-func is_module_rect_in_valid_position(module_rect : Rect2) -> bool:
-	for module in modules:
-		if module.get_rect().intersects(module_rect): return false
-	
-	return true
-
-func get_module_at(mouse_position : Vector2) -> ModularModule:
-	for module in modules:
-		if module.get_global_rect().has_point(mouse_position):
+		if module.get_global_rect().has_point(point):
 			return module
 	
 	return null
@@ -66,17 +32,6 @@ func get_all_ports() -> Array[ModularPortElement]:
 			ports.append(output)
 	
 	return ports
-
-func closest_port_to(point : Vector2) -> ModularPortElement:
-	var closest_distance : float = INF
-	var closest_port : ModularPortElement
-	for port : ModularPortElement in get_all_ports():
-		var distance := point.distance_to(port.global_center_position())
-		if distance < closest_distance:
-			closest_distance = distance
-			closest_port = port
-	
-	return closest_port
 
 func start_highlight_from(from : ModularPortElement) -> void:
 	for port in get_all_ports():

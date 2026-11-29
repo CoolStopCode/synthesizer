@@ -7,73 +7,62 @@ extends Control
 func _input(event: InputEvent) -> void:
 	if not event is InputEventScreenTouch: return
 	
-	var closest_port : ModularPortElement = modules_layer.closest_port_to(event.position)
-	var closest_port_valid : bool         = closest_port != null and closest_port.in_click_radius(event.position)
-	var clicked_module : ModularModule    = modules_layer.get_module_at(event.position)
-	var clicked_module_valid : bool       = clicked_module != null
+	var module    := modules_layer.get_module_at(event.position)
+	var parameter := module.get_parameter_at(event.position) if module else null
 	
 	if event.is_pressed():
-		if closest_port_valid:
-			
-			if clicked_module_valid:
-				if clicked_module.is_inspector_open():
-					return
-			
-			if closest_port.has_connection():
-				var opposite : ModularPortElement
-				if closest_port is ModularInputElement:
-					opposite = closest_port.connection.output
-				else:
-					opposite = closest_port.connection.input
-				
-				closest_port.connection.dragging = true
-				closest_port.connection.disconnect_port(closest_port)
-				
-				modules_layer.start_highlight_from(opposite)
-				
-				return
-		
-			if not closest_port.can_create_connection:
-				closest_port.pressed.emit(event)
-				return
-			
-			modules_layer.start_highlight_from(closest_port)
-			connections_layer.create_dragging_connection(closest_port, event.index)
-			
-		elif clicked_module_valid:
-			
-			if clicked_module.is_inspector_open():
-				pass
-			else:
-				clicked_module.open_inspector()
-			
-		else:
-			
-			pass # New module menu
-			
-	
-	if not event.is_pressed():
-		if closest_port == null:
+		if module == null:
 			return
 		
+		if module.is_inspector_open():
+			return
+		
+		if parameter == null:
+			module.open_inspector()
+		
+		if not parameter is ModularPortElement:
+			return
+		
+		if parameter.has_connection():
+			var opposite : ModularPortElement
+			if parameter is ModularInputElement:
+				opposite = parameter.connection.output
+			else:
+				opposite = parameter.connection.input
+			
+			parameter.connection.dragging = true
+			parameter.connection.disconnect_port(parameter)
+			
+			modules_layer.start_highlight_from(opposite)
+		else:
+			if parameter.can_create_connection:
+				modules_layer.start_highlight_from(parameter)
+				connections_layer.create_dragging_connection(parameter, event.index)
+			else:
+				parameter.pressed.emit(event)
+	
+	
+	
+	if not event.is_pressed():
 		var released_connection := connections_layer.connection_from_finger_index(event.index)
 		
 		if released_connection == null:
 			return
 		
-		if not closest_port.in_click_radius(event.position):
-			modules_layer.stop_highlight()
-			connections_layer.delete_connection(released_connection)
-			return
-			
-		if not released_connection.can_connect_to(closest_port):
+		if parameter == null:
 			modules_layer.stop_highlight()
 			connections_layer.delete_connection(released_connection)
 			return
 		
-		modules_layer.stop_highlight()
-		released_connection.dragging = false
-		released_connection.connect_port(closest_port)
+		if released_connection.can_connect_to(parameter):
+			modules_layer.stop_highlight()
+			released_connection.dragging = false
+			released_connection.connect_port(parameter)
+		else:
+			modules_layer.stop_highlight()
+			connections_layer.delete_connection(released_connection)
+		
+		
 
 func to_save() -> ModularSave:
 	var save := ModularSave.new()

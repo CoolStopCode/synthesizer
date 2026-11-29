@@ -28,3 +28,6 @@ func set_value(_value : float) -> void:
 
 func get_value() -> float:
 	return value
+
+func contains_point(point : Vector2):
+	return get_global_rect().has_point(point)

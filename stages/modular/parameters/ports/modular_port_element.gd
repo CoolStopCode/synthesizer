@@ -48,7 +48,7 @@ func update() -> void:
 func has_connection() -> bool:
 	return connection != null
 
-func in_click_radius(point : Vector2):
+func contains_point(point : Vector2):
 	return global_center_position().distance_to(point) <= click_radius
 
 func can_connect_to(port : ModularPortElement) -> bool:

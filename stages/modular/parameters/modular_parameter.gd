@@ -5,3 +5,5 @@ extends Element
 
 @abstract func get_value() -> float
 @abstract func set_value(_value : float) -> void
+
+@abstract func contains_point(point : Vector2)

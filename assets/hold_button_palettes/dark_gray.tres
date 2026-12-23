@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="IconButtonPalette" format=3 uid="uid://b5nuv2enls15k"]
+[gd_resource type="Resource" script_class="HoldButtonPalette" format=3 uid="uid://b5nuv2enls15k"]
 
 [ext_resource type="ColorPalette" uid="uid://bdtfvoqee84wr" path="res://assets/apollo.tres" id="1_hb0ce"]
 [ext_resource type="Script" uid="uid://b3dod7u3nf523" path="res://elements/hold_button/hold_button_palette.gd" id="2_s6mjg"]

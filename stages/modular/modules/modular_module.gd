@@ -1,6 +1,8 @@
 @abstract class_name ModularModule
 extends Control
 
+signal deleted
+
 @export var id : int
 @export var parameters : Array[ModularParameterElement]
 @export var outputs : Array[ModularOutputElement]
@@ -40,3 +42,18 @@ func get_parameter_values() -> Array[float]:
 			parameter_values.append(parameter.get_value())
 	
 	return parameter_values
+
+func _on_delete_pressed():
+	deleted.emit()
+
+func get_ports() -> Array[ModularPortElement]:
+	var ports: Array[ModularPortElement]
+	
+	for parameter in parameters:
+		if parameter is ModularPortElement:
+			ports.append(parameter)
+	
+	for output in outputs:
+		ports.append(output)
+	
+	return ports

@@ -85,3 +85,5 @@ layout_mode = 2
 icon = ExtResource("9_a63l3")
 palette = ExtResource("10_vxf2t")
 shape = ExtResource("8_pes3i")
+
+[connection signal="pressed" from="FlowContainer/delete" to="." method="_on_delete_pressed"]

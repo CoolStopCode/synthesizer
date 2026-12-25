@@ -183,3 +183,5 @@ offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
 can_delete = true
+
+[connection signal="delete_pressed" from="inspector" to="." method="_on_delete_pressed"]

@@ -24,3 +24,5 @@ script = ExtResource("2_acfo5")
 anchors_preset = 0
 script = ExtResource("3_xctqn")
 connection_scene = ExtResource("4_kupgh")
+
+[connection signal="module_deleted" from="modules_layer" to="." method="_on_module_deleted"]

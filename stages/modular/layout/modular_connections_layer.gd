@@ -12,12 +12,11 @@ func create_finished_connection(input : ModularInputElement, output : ModularOut
 	
 	return connection
 
-func create_dragging_connection(from : ModularPortElement, finger_index : int) -> ModularConnection:
+func create_dragging_connection(from : ModularPortElement) -> ModularConnection:
 	var connection = create_connection()
 	
 	connection.connect_port(from)
 	connection.dragging = true
-	connection.dragging_finger_index = finger_index
 	
 	return connection
 
@@ -29,18 +28,17 @@ func create_connection() -> ModularConnection:
 	
 	return connection
 
-func disconnect_port(port: ModularPortElement, finger_index) -> void:
-	var connection := connection_connected_to(port)
+func disconnect_port(port: ModularPortElement) -> void:
+	var connection := get_port_connection(port)
 	if connection == null: return
 	
 	connection.disconnect_port(port)
 	connection.dragging = true
-	connection.dragging_finger_index = finger_index
 
-func connection_connected_to(port: ModularPortElement) -> ModularConnection:
+func get_port_connection(port: ModularPortElement) -> ModularConnection:
 	for connection in connections:
-		if connection.input_port  == port: return connection
-		if connection.output_port == port: return connection
+		if connection.input == port: return connection
+		if connection.output == port: return connection
 	return null
 
 func delete_connection(connection : ModularConnection) -> void:
@@ -54,11 +52,9 @@ func delete_connection(connection : ModularConnection) -> void:
 	
 	connection.queue_free()
 
-func connection_from_finger_index(finger_index : int) -> ModularConnection:
+func get_dragging_connection() -> ModularConnection:
 	for connection in connections:
-		if not connection.dragging: continue
-		
-		if connection.dragging_finger_index == finger_index:
+		if connection.dragging:
 			return connection
 	
 	return null

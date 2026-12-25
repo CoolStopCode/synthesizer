@@ -37,14 +37,14 @@ func _input(event: InputEvent) -> void:
 		else:
 			if parameter.can_create_connection:
 				modules_layer.start_highlight_from(parameter)
-				connections_layer.create_dragging_connection(parameter, event.index)
+				connections_layer.create_dragging_connection(parameter)
 			else:
 				parameter.pressed.emit(event)
 	
 	
 	
 	if not event.is_pressed():
-		var released_connection := connections_layer.connection_from_finger_index(event.index)
+		var released_connection := connections_layer.get_dragging_connection()
 		
 		if released_connection == null:
 			return
@@ -116,3 +116,14 @@ func to_voice_layout() -> ModularVoiceLayout:
 	layout.memory_data = memory_data
 	
 	return layout
+
+func _on_module_deleted(module: ModularModule) -> void:
+	modules_layer.stop_highlight()
+	
+	for port in module.get_ports():
+		var connection := connections_layer.get_port_connection(port)
+		if connection == null:
+			continue
+		connections_layer.delete_connection(connection)
+	
+	modules_layer.delete_module(module)

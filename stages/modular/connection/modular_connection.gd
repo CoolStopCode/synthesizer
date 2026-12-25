@@ -5,7 +5,6 @@ var input: ModularInputElement
 var output: ModularOutputElement
 
 var dragging : bool
-var dragging_finger_index : int
 
 @export var highlight_line: Line2D
 @export var shadow_line: Line2D
@@ -53,10 +52,9 @@ func can_connect_to(port: ModularPortElement) -> bool:
 
 func _input(event: InputEvent) -> void:
 	if not dragging: return
+	if not event is InputEventScreenDrag: return
 	
-	if event is InputEventScreenDrag:
-		if event.index == dragging_finger_index:
-			update_point_positions(event.position)
+	update_point_positions(event.position)
 
 func update_point_positions(event_position : Vector2) -> void:
 	var from_position: Vector2

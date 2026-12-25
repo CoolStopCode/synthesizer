@@ -3,16 +3,22 @@ extends Control
 
 @export var modules : Array[ModularModule]
 
-func create_module_at(module_scene : PackedScene, module_position : Vector2) -> ModularModule:
-	var module_instance : ModularModule = create_module(module_scene)
-	module_instance.position = module_position
-	return module_instance
+signal module_deleted(module : ModularModule)
 
 func create_module(module_scene : PackedScene) -> ModularModule:
 	var module_instance : ModularModule = module_scene.instantiate()
+	module_instance.deleted.connect(func(): module_deleted.emit(module_instance))
 	add_child(module_instance)
 	modules.append(module_instance)
 	return module_instance
+
+func delete_module(module : ModularModule) -> void:
+	if not modules.has(module):
+		return
+	
+	modules.erase(module)
+	remove_child(module)
+	module.queue_free()
 
 func get_module_at(point : Vector2) -> ModularModule:
 	for module in modules:

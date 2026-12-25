@@ -13,16 +13,12 @@ extends ModularInputElement
 
 var previous_mouse_position : Vector2
 var is_dragging : bool = false
-var dragging_finger_index : int
 var raw_rotation : float
 
 func _input(event: InputEvent) -> void:
 	if not (event is InputEventScreenDrag or event is InputEventScreenTouch): return
 	
 	if not is_dragging:
-		return
-	
-	if not event.index == dragging_finger_index:
 		return
 	
 	if event is InputEventScreenDrag:
@@ -56,7 +52,6 @@ func _on_pressed(event: InputEvent) -> void:
 	previous_mouse_position = event.position
 	raw_rotation = dial_rotation
 	is_dragging = true
-	dragging_finger_index = event.index
 
 func update() -> void:
 	super()

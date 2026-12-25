@@ -9,8 +9,8 @@ func to_layout(layout_scene : PackedScene, module_bindings : Dictionary[int, Pac
 	
 	for module_definition in module_definitions:
 		var module_scene : PackedScene = module_bindings[module_definition.id]
-		var module_position : Vector2 = module_definition.position
-		var module_instance := layout.modules_layer.create_module_at(module_scene, module_position)
+		var module_instance := layout.modules_layer.create_module(module_scene)
+		module_instance.position = module_definition.position
 		for i in range(module_definition.parameter_values.size()):
 			var parameter_value := module_definition.parameter_values[i]
 			var parameter := module_instance.parameters[i]

@@ -1,6 +1,8 @@
 class_name ModularInspector
 extends Control
 
+signal delete_pressed
+
 @export var can_delete : bool
 
 @export_group("private")
@@ -17,3 +19,6 @@ func _input(event: InputEvent) -> void:
 	if event.pressed:
 		if not get_global_rect().has_point(event.position):
 			hide()
+
+func _on_delete_pressed() -> void:
+	delete_pressed.emit()

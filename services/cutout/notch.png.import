@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyohq8uaqhgb"
-path="res://.godot/imported/notch.png-74d48080de51b081a04c11f362ae569b.ctex"
+path="res://.godot/imported/notch.png-78fed21f48d7a3938767dc374cfccc40.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/concept/notch.png"
-dest_files=["res://.godot/imported/notch.png-74d48080de51b081a04c11f362ae569b.ctex"]
+source_file="res://services/cutout/notch.png"
+dest_files=["res://.godot/imported/notch.png-78fed21f48d7a3938767dc374cfccc40.ctex"]
 
 [params]
 

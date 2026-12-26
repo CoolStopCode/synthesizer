@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://ba4k64p5yr2mo"]
 
 [ext_resource type="Script" uid="uid://c2cewwkdwuuhp" path="res://core/main.gd" id="1_3gdo0"]
-[ext_resource type="PackedScene" uid="uid://dwluw0nilrlpa" path="res://services/looper/looper_service.tscn" id="5_cus2n"]
-[ext_resource type="PackedScene" uid="uid://bypq5q5ltosea" path="res://tools/stats/stats.tscn" id="5_xa854"]
-[ext_resource type="PackedScene" uid="uid://dorao2vecspmc" path="res://services/metronome/metronome_service.tscn" id="6_brq4u"]
+[ext_resource type="PackedScene" uid="uid://df50pg13224fb" path="res://services/debug/debug.tscn" id="5_brq4u"]
+[ext_resource type="PackedScene" uid="uid://dwluw0nilrlpa" path="res://services/looper/looper.tscn" id="5_cus2n"]
+[ext_resource type="PackedScene" uid="uid://dorao2vecspmc" path="res://services/metronome/metronome.tscn" id="6_brq4u"]
+[ext_resource type="PackedScene" uid="uid://chjuaa7fuwy1i" path="res://services/cutout/cutout.tscn" id="6_cus2n"]
+[ext_resource type="PackedScene" uid="uid://jfpaqve5kd80" path="res://services/monotouch/monotouch.tscn" id="6_monot"]
 [ext_resource type="PackedScene" uid="uid://di6tpby6rjspk" path="res://modes/modular/modular_mode.tscn" id="11_na0o7"]
-[ext_resource type="Texture2D" uid="uid://cyohq8uaqhgb" path="res://assets/concept/notch.png" id="13_na0o7"]
-[ext_resource type="Script" uid="uid://dc8mgqw5bf0rq" path="res://core/single_touch.gd" id="14_single"]
 
 [node name="main" type="Control" unique_id=721855015]
 layout_mode = 3
@@ -29,27 +29,15 @@ color = Color(0.0627451, 0.078431375, 0.12156863, 1)
 
 [node name="modular_mode" parent="interface" unique_id=209435061 instance=ExtResource("11_na0o7")]
 
-[node name="info" type="CanvasLayer" parent="." unique_id=1274727178]
-
-[node name="stats" parent="info" unique_id=1913815094 instance=ExtResource("5_xa854")]
-visible = false
-offset_right = 97.0
-
-[node name="notch" type="TextureRect" parent="info" unique_id=1256094888]
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -23.0
-offset_right = 9.0
-offset_bottom = 23.0
-grow_vertical = 2
-texture = ExtResource("13_na0o7")
-
 [node name="services" type="Node" parent="." unique_id=1143321576]
 
-[node name="looper_service" parent="services" unique_id=264901330 instance=ExtResource("5_cus2n")]
+[node name="looper" parent="services" unique_id=264901330 instance=ExtResource("5_cus2n")]
 
-[node name="metronome_service" parent="services" unique_id=49440582 instance=ExtResource("6_brq4u")]
+[node name="metronome" parent="services" unique_id=49440582 instance=ExtResource("6_brq4u")]
 
-[node name="single_touch" type="Node" parent="." unique_id=1946388721]
-script = ExtResource("14_single")
+[node name="debug" parent="services" unique_id=1730040282 instance=ExtResource("5_brq4u")]
+enabled = true
+
+[node name="cutout" parent="services" unique_id=1489262765 instance=ExtResource("6_cus2n")]
+
+[node name="monotouch" parent="services" unique_id=1946388721 instance=ExtResource("6_monot")]

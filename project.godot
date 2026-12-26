@@ -75,8 +75,7 @@ folder_colors={
 "res://stages/tonal/": "blue",
 "res://tools/": "gray",
 "res://tools/at-icons/": "red",
-"res://tools/composition/": "yellow",
-"res://tools/stats/": "orange"
+"res://tools/composition/": "yellow"
 }
 
 [input]

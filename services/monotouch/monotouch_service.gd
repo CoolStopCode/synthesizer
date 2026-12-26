@@ -1,4 +1,5 @@
-extends Node
+class_name MonotouchService
+extends Service
 
 var active_index : int = -1
 var active_position : Vector2

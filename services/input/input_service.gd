@@ -1,6 +1,5 @@
-@icon("res://tools/at-icons/node/controller.svg")
-class_name ToolIO
-extends Node
+class_name InputService
+extends Service
 
 @export var audio : Audio
 

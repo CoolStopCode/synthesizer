@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://dorao2vecspmc"]
+[gd_scene format=3 uid="uid://dorao2vecspmc"]
 
 [ext_resource type="Script" uid="uid://csfr28i7n247w" path="res://services/metronome/metronome_service.gd" id="1_qxqfq"]
 [ext_resource type="AudioStream" uid="uid://qn8778unj7wa" path="res://services/metronome/metronome.wav" id="2_metron"]
 
-[node name="metronome_service" type="Node" unique_id=49440582 node_paths=PackedStringArray("audio")]
+[node name="metronome" type="Node" unique_id=49440582 node_paths=PackedStringArray("audio")]
 script = ExtResource("1_qxqfq")
 audio = NodePath("audio")
 

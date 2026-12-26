@@ -63,8 +63,7 @@ func on_hold_finished() -> void:
 	
 	tooltip_timer_node.stop()
 	tooltip_container_node.hide()
-	if is_hovered:
-		pressed.emit()
+	pressed.emit()
 	update()
 
 func update() -> void:

@@ -1,13 +1,21 @@
-@icon("res://tools/at-icons/control/info.svg")
-extends Control
+class_name DebugService
+extends Service
 
+@export var enabled: bool
+
+@export_group("private")
 @export var fps_label: Label
 @export var memory_label: Label
 @export var objects_label: Label
 
+func _ready() -> void:
+	if not enabled:
+		fps_label.hide()
+		memory_label.hide()
+		objects_label.hide()
+
 func _process(_delta: float) -> void:
-	if not visible:
-		return
+	if not enabled: return
 	update_fps()
 	update_memory()
 	update_objects()

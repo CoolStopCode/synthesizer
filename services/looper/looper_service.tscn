@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://dwluw0nilrlpa"]
-
-[ext_resource type="Script" uid="uid://b8tqob04y2l6f" path="res://services/looper/looper_service.gd" id="1_p81aj"]
-
-[node name="looper_service" type="Node" unique_id=264901330]
-script = ExtResource("1_p81aj")

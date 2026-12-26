@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://chjuaa7fuwy1i"]
+
+[ext_resource type="Script" uid="uid://dyjcpn68r8hfe" path="res://services/cutout/cutout_service.gd" id="1_5juct"]
+[ext_resource type="Texture2D" uid="uid://cyohq8uaqhgb" path="res://services/cutout/notch.png" id="2_ua8fd"]
+[ext_resource type="Texture2D" uid="uid://sjk3w4yyq7vk" path="res://services/cutout/corner.png" id="3_ua8fd"]
+
+[node name="cutout" type="Node" unique_id=1489262765]
+script = ExtResource("1_5juct")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=327711078]
+
+[node name="notch" type="TextureRect" parent="CanvasLayer" unique_id=257412701]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -23.0
+offset_right = 9.0
+offset_bottom = 23.0
+grow_vertical = 2
+texture = ExtResource("2_ua8fd")
+
+[node name="corner" type="TextureRect" parent="CanvasLayer" unique_id=941351696]
+offset_right = 10.0
+offset_bottom = 10.0
+texture = ExtResource("3_ua8fd")
+
+[node name="corner2" type="TextureRect" parent="CanvasLayer" unique_id=421948239]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_vertical = 0
+rotation = 4.712389
+texture = ExtResource("3_ua8fd")
+
+[node name="corner3" type="TextureRect" parent="CanvasLayer" unique_id=358168771]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 0
+grow_vertical = 0
+rotation = 3.1415927
+texture = ExtResource("3_ua8fd")
+
+[node name="corner4" type="TextureRect" parent="CanvasLayer" unique_id=2081189071]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 0
+rotation = 1.5707964
+texture = ExtResource("3_ua8fd")

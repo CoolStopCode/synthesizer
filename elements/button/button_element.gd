@@ -17,20 +17,11 @@ signal button_up
 @export var shadow_node: NinePatchRect
 
 var is_pressed : bool = false
-var is_hovered : bool = false
-
-func _on_mouse_entered() -> void:
-	is_hovered = true
-	update()
-
-func _on_mouse_exited() -> void:
-	is_hovered = false
-	update()
 
 func _on_gui_input(event: InputEvent) -> void:
 	if not event is InputEventScreenTouch:
 		return
-
+	
 	if event.pressed:
 		is_pressed = true
 		button_down.emit()
@@ -41,7 +32,7 @@ func _on_gui_input(event: InputEvent) -> void:
 			button_up.emit()
 			tooltip_timer_node.stop()
 			tooltip_container_node.hide()
-			if is_hovered:
+			if Rect2(Vector2.ZERO, size).has_point(event.position):
 				pressed.emit()
 	
 	update()

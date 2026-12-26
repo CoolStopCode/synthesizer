@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://jfpaqve5kd80"]
+
+[ext_resource type="Script" uid="uid://dc8mgqw5bf0rq" path="res://services/monotouch/monotouch_service.gd" id="1_monot"]
+
+[node name="monotouch" type="Node" unique_id=1946388721]
+script = ExtResource("1_monot")

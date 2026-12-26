@@ -2,19 +2,32 @@
 
 [ext_resource type="Script" uid="uid://ce2hmqlduqp8i" path="res://stages/modular/layout/modular_layout.gd" id="1_acfo5"]
 [ext_resource type="Script" uid="uid://duagydihh5hhk" path="res://stages/modular/layout/modular_modules_layer.gd" id="2_acfo5"]
+[ext_resource type="Texture2D" uid="uid://501mtcwdmb6l" path="res://stages/modular/background.png" id="2_o4o6y"]
 [ext_resource type="Script" uid="uid://bya5tby4j6qel" path="res://stages/modular/layout/modular_connections_layer.gd" id="3_xctqn"]
 [ext_resource type="PackedScene" uid="uid://jygsifgflcqc" path="res://stages/modular/connection/modular_connection.tscn" id="4_kupgh"]
 
 [node name="modular_layout" type="Control" unique_id=330153262 node_paths=PackedStringArray("modules_layer", "connections_layer")]
 layout_mode = 3
-anchors_preset = 15
+anchors_preset = 14
+anchor_top = 0.5
 anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_bottom = 0.5
+offset_top = -44.0
+offset_bottom = 44.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_acfo5")
 modules_layer = NodePath("modules_layer")
 connections_layer = NodePath("connections_layer")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1320678991]
+repeat_size = Vector2(160, 0)
+repeat_times = 5
+
+[node name="TextureRect" type="TextureRect" parent="Parallax2D" unique_id=367687238]
+offset_right = 160.0
+offset_bottom = 88.0
+texture = ExtResource("2_o4o6y")
 
 [node name="modules_layer" type="Control" parent="." unique_id=671804985]
 anchors_preset = 0

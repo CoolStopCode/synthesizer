@@ -4,6 +4,7 @@ extends TonalAudio
 @export var voice_layout : ModularVoiceLayout
 
 var polyvoices: Array[ModularPolyvoice] = []
+var current_bend : int
 
 ## Simply processes each polyvoice and returns the sum of their outpus
 func process(delta : float) -> float:
@@ -19,7 +20,7 @@ func build() -> void:
 
 func key_pressed(index: int) -> void:
 	var pressed_polyvoice := polyvoices[index]
-	pressed_polyvoice.bend_polyvoice(build_chord(index), 0.0) # Snap the polyvoice to the correct chord instanly
+	pressed_polyvoice.bend_polyvoice(build_chord(index, current_bend), 0.0) # Snap the polyvoice to the correct chord instanly
 	
 	match allocation:
 		Allocation.POLY: # Activate the pressed polyvoice
@@ -44,8 +45,9 @@ func key_released(index: int) -> void:
 	released_polyvoice.polyvoice_off()
 
 ## Bend all currently active polyvoices to their new chords
-func bend_changed() -> void:
+func bend_changed(bend : int) -> void:
+	current_bend = bend
 	for i in polyvoices.size():
 		var polyvoice = polyvoices[i]
 		if polyvoice.pressed:
-			polyvoice.bend_polyvoice(build_chord(i), chord_bend_duration)
+			polyvoice.bend_polyvoice(build_chord(i, bend), chord_bend_duration)

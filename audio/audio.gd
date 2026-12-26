@@ -8,13 +8,12 @@ extends AudioStreamPlayer
 
 @abstract func key_pressed(index: int) -> void
 @abstract func key_released(index: int) -> void
-@abstract func bend_changed() -> void
+@abstract func bend_changed(bend: int) -> void
 
 @export var master_volume : float = 1.0
 @export var mix_rate : int = 44100
 @export var buffer_length : float = 0.03
 
-var bend : Vector3i
 var playback: AudioStreamGeneratorPlayback
 
 func _ready() -> void:

@@ -8,84 +8,85 @@
 [ext_resource type="Script" uid="uid://cygkchfsc4bg2" path="res://audio/tonal/transformations/tonal_parallelization_transformation.gd" id="5_txutn"]
 [ext_resource type="Script" uid="uid://dswfjxu20hcjr" path="res://audio/tonal/transformations/tonal_drop_transformation.gd" id="6_6k2ss"]
 
-[sub_resource type="Resource" id="Resource_67o5f"]
+[sub_resource type="Resource" id="Resource_kwlux"]
 script = ExtResource("1_om6qg")
 degrees = Array[int]([0, 2, 4])
 metadata/_custom_type_script = "uid://vmjvtatt83va"
 
-[sub_resource type="Resource" id="Resource_uksfa"]
-script = ExtResource("3_dxekw")
-semitones = 12
-metadata/_custom_type_script = "uid://dxx6f3ilk2sfr"
-
-[sub_resource type="Resource" id="Resource_2ewe7"]
-script = ExtResource("1_om6qg")
-degrees = Array[int]([0, 2, 4])
-transformations = Array[ExtResource("2_4lh56")]([SubResource("Resource_uksfa")])
-metadata/_custom_type_script = "uid://vmjvtatt83va"
-
-[sub_resource type="Resource" id="Resource_ximew"]
-script = ExtResource("1_om6qg")
-degrees = Array[int]([0])
-metadata/_custom_type_script = "uid://vmjvtatt83va"
-
-[sub_resource type="Resource" id="Resource_vdyda"]
-script = ExtResource("4_kmoyi")
-amount = 1
-metadata/_custom_type_script = "uid://iuk71y1w08v3"
-
-[sub_resource type="Resource" id="Resource_1iesh"]
-script = ExtResource("1_om6qg")
-degrees = Array[int]([0, 2, 4])
-transformations = Array[ExtResource("2_4lh56")]([SubResource("Resource_vdyda")])
-metadata/_custom_type_script = "uid://vmjvtatt83va"
-
-[sub_resource type="Resource" id="Resource_rayt5"]
+[sub_resource type="Resource" id="Resource_fgk1b"]
 script = ExtResource("3_dxekw")
 semitones = -12
 metadata/_custom_type_script = "uid://dxx6f3ilk2sfr"
 
-[sub_resource type="Resource" id="Resource_6hfrw"]
+[sub_resource type="Resource" id="Resource_su7wf"]
 script = ExtResource("1_om6qg")
 degrees = Array[int]([0, 2, 4])
-transformations = Array[ExtResource("2_4lh56")]([SubResource("Resource_rayt5")])
+transformations = Array[ExtResource("2_4lh56")]([SubResource("Resource_fgk1b")])
 metadata/_custom_type_script = "uid://vmjvtatt83va"
 
-[sub_resource type="Resource" id="Resource_tkua8"]
-script = ExtResource("5_txutn")
-metadata/_custom_type_script = "uid://cygkchfsc4bg2"
-
-[sub_resource type="Resource" id="Resource_b3rbs"]
+[sub_resource type="Resource" id="Resource_gntrf"]
 script = ExtResource("1_om6qg")
-degrees = Array[int]([0, 2, 4])
-transformations = Array[ExtResource("2_4lh56")]([SubResource("Resource_tkua8")])
+degrees = Array[int]([0])
 metadata/_custom_type_script = "uid://vmjvtatt83va"
 
-[sub_resource type="Resource" id="Resource_p0eo5"]
+[sub_resource type="Resource" id="Resource_n2ne6"]
 script = ExtResource("1_om6qg")
 degrees = Array[int]([0, 3, 5])
 metadata/_custom_type_script = "uid://vmjvtatt83va"
 
-[sub_resource type="Resource" id="Resource_pbmga"]
+[sub_resource type="Resource" id="Resource_ra24k"]
+script = ExtResource("3_dxekw")
+semitones = 12
+metadata/_custom_type_script = "uid://dxx6f3ilk2sfr"
+
+[sub_resource type="Resource" id="Resource_plnqx"]
+script = ExtResource("1_om6qg")
+degrees = Array[int]([0, 2, 4])
+transformations = Array[ExtResource("2_4lh56")]([SubResource("Resource_ra24k")])
+metadata/_custom_type_script = "uid://vmjvtatt83va"
+
+[sub_resource type="Resource" id="Resource_im373"]
+script = ExtResource("5_txutn")
+metadata/_custom_type_script = "uid://cygkchfsc4bg2"
+
+[sub_resource type="Resource" id="Resource_7tb34"]
+script = ExtResource("1_om6qg")
+degrees = Array[int]([0, 2, 4])
+transformations = Array[ExtResource("2_4lh56")]([SubResource("Resource_im373")])
+metadata/_custom_type_script = "uid://vmjvtatt83va"
+
+[sub_resource type="Resource" id="Resource_e1vs7"]
+script = ExtResource("4_kmoyi")
+amount = 1
+metadata/_custom_type_script = "uid://iuk71y1w08v3"
+
+[sub_resource type="Resource" id="Resource_ck0vx"]
+script = ExtResource("1_om6qg")
+degrees = Array[int]([0, 2, 4])
+transformations = Array[ExtResource("2_4lh56")]([SubResource("Resource_e1vs7")])
+metadata/_custom_type_script = "uid://vmjvtatt83va"
+
+[sub_resource type="Resource" id="Resource_tsjpx"]
 script = ExtResource("6_6k2ss")
+semitone_from_top = 0
 metadata/_custom_type_script = "uid://dswfjxu20hcjr"
 
-[sub_resource type="Resource" id="Resource_bg858"]
+[sub_resource type="Resource" id="Resource_db5mw"]
 script = ExtResource("1_om6qg")
-degrees = Array[int]([0, 2, 4, 6])
-transformations = Array[ExtResource("2_4lh56")]([SubResource("Resource_pbmga")])
+degrees = Array[int]([0, 2, 4, 6, 0])
+transformations = Array[ExtResource("2_4lh56")]([SubResource("Resource_tsjpx")])
 metadata/_custom_type_script = "uid://vmjvtatt83va"
 
 [resource]
 script = ExtResource("3_2ewe7")
-bend_binding = Dictionary[Vector3i, ExtResource("1_om6qg")]({
-Vector3i(0, 0, 0): SubResource("Resource_67o5f"),
-Vector3i(0, 0, 1): SubResource("Resource_2ewe7"),
-Vector3i(0, 1, 0): SubResource("Resource_ximew"),
-Vector3i(0, 1, 1): SubResource("Resource_1iesh"),
-Vector3i(1, 0, 0): SubResource("Resource_6hfrw"),
-Vector3i(1, 0, 1): SubResource("Resource_b3rbs"),
-Vector3i(1, 1, 0): SubResource("Resource_p0eo5"),
-Vector3i(1, 1, 1): SubResource("Resource_bg858")
+bend_binding = Dictionary[int, ExtResource("1_om6qg")]({
+0: SubResource("Resource_kwlux"),
+1: SubResource("Resource_su7wf"),
+2: SubResource("Resource_gntrf"),
+3: SubResource("Resource_n2ne6"),
+4: SubResource("Resource_plnqx"),
+5: SubResource("Resource_7tb34"),
+6: SubResource("Resource_ck0vx"),
+7: SubResource("Resource_db5mw")
 })
 metadata/_custom_type_script = "uid://cyyslm2d8sue8"

@@ -17,5 +17,5 @@ enum Allocation {
 
 var scale : TonalScale
 
-func build_chord(index: int) -> TonalChord:
+func build_chord(index: int, bend: int) -> TonalChord:
 	return bend_binding.build_chord(scale, index, bend)

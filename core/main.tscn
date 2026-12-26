@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ba4k64p5yr2mo"]
 
 [ext_resource type="Script" uid="uid://c2cewwkdwuuhp" path="res://core/main.gd" id="1_3gdo0"]
+[ext_resource type="PackedScene" uid="uid://2dv8ddfn4m8q" path="res://services/input/input.tscn" id="3_brq4u"]
 [ext_resource type="PackedScene" uid="uid://df50pg13224fb" path="res://services/debug/debug.tscn" id="5_brq4u"]
 [ext_resource type="PackedScene" uid="uid://dwluw0nilrlpa" path="res://services/looper/looper.tscn" id="5_cus2n"]
 [ext_resource type="PackedScene" uid="uid://dorao2vecspmc" path="res://services/metronome/metronome.tscn" id="6_brq4u"]
@@ -31,6 +32,8 @@ color = Color(0.0627451, 0.078431375, 0.12156863, 1)
 
 [node name="services" type="Node" parent="." unique_id=1143321576]
 
+[node name="input" parent="services" unique_id=1498084860 instance=ExtResource("3_brq4u")]
+
 [node name="looper" parent="services" unique_id=264901330 instance=ExtResource("5_cus2n")]
 
 [node name="metronome" parent="services" unique_id=49440582 instance=ExtResource("6_brq4u")]
@@ -41,3 +44,7 @@ enabled = true
 [node name="cutout" parent="services" unique_id=1489262765 instance=ExtResource("6_cus2n")]
 
 [node name="monotouch" parent="services" unique_id=1946388721 instance=ExtResource("6_monot")]
+
+[connection signal="bend_changed" from="services/input" to="interface/modular_mode" method="bend_changed"]
+[connection signal="key_pressed" from="services/input" to="interface/modular_mode" method="key_pressed"]
+[connection signal="key_released" from="services/input" to="interface/modular_mode" method="key_released"]

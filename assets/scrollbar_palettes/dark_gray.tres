@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ScrollbarPalette" format=3 uid="uid://cf3elwff1kap"]
+
+[ext_resource type="ColorPalette" uid="uid://bdtfvoqee84wr" path="res://assets/apollo.tres" id="1"]
+[ext_resource type="Script" uid="uid://0nrapcn4wc9i" path="res://elements/scrollbar/scrollbar_palette.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+shadow = 39
+shadow_pressed = 40
+fill_pressed = 41
+outline_pressed = 41
+fill = 40
+outline = 40
+background = 38
+color_palette = ExtResource("1")
+metadata/_custom_type_script = "uid://0nrapcn4wc9i"

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://nlre1ph224eq"]
+
+[ext_resource type="Script" uid="uid://ex03o55femp" path="res://elements/scrollbar/scrollbar_element.gd" id="1_scroll"]
+[ext_resource type="Texture2D" uid="uid://byahrw3l2baoi" path="res://assets/scrollbar_shapes/square/bar.png" id="2_bg"]
+[ext_resource type="PackedScene" uid="uid://4mptlu4dq88f" path="res://elements/button/button.tscn" id="3_thumb"]
+
+[node name="scrollbar" type="Control" unique_id=1478325110 node_paths=PackedStringArray("background_node", "thumb_node")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_scroll")
+thumb_position = Vector2(1, 1)
+background_node = NodePath("background")
+thumb_node = NodePath("thumb")
+metadata/_custom_type_script = "uid://aex03o55femp"
+
+[node name="background" type="NinePatchRect" parent="." unique_id=1685790174]
+self_modulate = Color(0, 0, 1, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="thumb" parent="." unique_id=1249354327 instance=ExtResource("3_thumb")]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 13.0
+offset_bottom = 7.0

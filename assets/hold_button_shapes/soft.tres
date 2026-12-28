@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HoldButtonShape" format=3 uid="uid://0xd8esn52nx4"]
+
+[ext_resource type="Texture2D" uid="uid://dpt8jcig12nc0" path="res://assets/box_shapes/soft/fill.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://2cnropg86bfg" path="res://assets/box_shapes/soft/outline.png" id="2"]
+[ext_resource type="Script" uid="uid://dn6q05tg5ueuk" path="res://elements/hold_button/hold_button_shape.gd" id="3"]
+[ext_resource type="Texture2D" uid="uid://dn2i348rhapl2" path="res://assets/button_shapes/soft/shadow.png" id="4"]
+
+[resource]
+script = ExtResource("3")
+progress_texture = ExtResource("2")
+press_offset = Vector2(0, 1)
+shadow_texture = ExtResource("4")
+margin = 2
+fill = ExtResource("1")
+outline = ExtResource("2")
+metadata/_custom_type_script = "uid://dn6q05tg5ueuk"

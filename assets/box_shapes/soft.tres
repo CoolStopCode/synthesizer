@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BoxShape" format=3 uid="uid://wekxh2lc8omp"]
+
+[ext_resource type="Texture2D" uid="uid://dpt8jcig12nc0" path="res://assets/box_shapes/soft/fill.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://2cnropg86bfg" path="res://assets/box_shapes/soft/outline.png" id="2"]
+[ext_resource type="Script" uid="uid://dglhyobli5ane" path="res://elements/box/box_shape.gd" id="3"]
+
+[resource]
+script = ExtResource("3")
+margin = 2
+fill = ExtResource("1")
+outline = ExtResource("2")
+metadata/_custom_type_script = "uid://dglhyobli5ane"

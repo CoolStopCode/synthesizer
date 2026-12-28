@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TextButtonShape" format=3 uid="uid://gl7qewv681m1"]
+
+[ext_resource type="Texture2D" uid="uid://dpt8jcig12nc0" path="res://assets/box_shapes/soft/fill.png" id="1"]
+[ext_resource type="Script" uid="uid://bemjbwb1so5av" path="res://elements/text_button/text_button_shape.gd" id="2"]
+[ext_resource type="LabelSettings" uid="uid://d0kws5alkuuv1" path="res://assets/fonts/synmin.tres" id="3"]
+[ext_resource type="Texture2D" uid="uid://2cnropg86bfg" path="res://assets/box_shapes/soft/outline.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://dn2i348rhapl2" path="res://assets/button_shapes/soft/shadow.png" id="5"]
+
+[resource]
+script = ExtResource("2")
+label_settings = ExtResource("3")
+press_offset = Vector2(0, 1)
+shadow_texture = ExtResource("5")
+margin = 2
+fill = ExtResource("1")
+outline = ExtResource("4")
+metadata/_custom_type_script = "uid://bemjbwb1so5av"

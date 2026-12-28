@@ -39,7 +39,6 @@ color = Color(0.0627451, 0.078431375, 0.12156863, 1)
 [node name="metronome" parent="services" unique_id=49440582 instance=ExtResource("6_brq4u")]
 
 [node name="debug" parent="services" unique_id=1730040282 instance=ExtResource("5_brq4u")]
-enabled = true
 
 [node name="cutout" parent="services" unique_id=1489262765 instance=ExtResource("6_cus2n")]
 

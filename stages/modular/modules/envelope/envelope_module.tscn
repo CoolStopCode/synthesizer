@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://2stmq4t3rw6a" path="res://stages/modular/modules/envelope/modular_envelope_module.gd" id="1_fdm81"]
 [ext_resource type="PackedScene" uid="uid://c6dcmfrm4mrdl" path="res://elements/box/box.tscn" id="2_2ei1k"]
-[ext_resource type="Resource" uid="uid://hr1ldm08om8o" path="res://assets/box_palettes/darker_gray.tres" id="3_fdm81"]
+[ext_resource type="Resource" uid="uid://hr1ldm08om8o" path="res://assets/box_palettes/black.tres" id="3_fdm81"]
 [ext_resource type="Resource" uid="uid://dtv20xpa11db4" path="res://assets/box_shapes/square.tres" id="4_fdm81"]
 [ext_resource type="Texture2D" uid="uid://bkyllow8s1yvw" path="res://assets/icons/6x6/gate.png" id="6_obx3h"]
 [ext_resource type="Resource" uid="uid://dwjr35ujfieda" path="res://stages/modular/parameters/ports/palettes/bool.tres" id="6_teq7v"]
@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://b2xwinqql82b3" path="res://stages/modular/parameters/ports/dial/modular_dial.tscn" id="12_1jsj5"]
 [ext_resource type="Resource" uid="uid://dct6ffrfc3euk" path="res://stages/modular/parameters/ports/output/shape/output.tres" id="12_obx3h"]
 [ext_resource type="PackedScene" uid="uid://cvda00jw2nwgn" path="res://elements/icon/icon.tscn" id="13_fdm81"]
-[ext_resource type="Resource" uid="uid://cb0gswviw024" path="res://assets/icon_palettes/darker_gray.tres" id="13_sca0e"]
+[ext_resource type="Resource" uid="uid://cb0gswviw024" path="res://assets/icon_palettes/black.tres" id="13_sca0e"]
 [ext_resource type="PackedScene" uid="uid://5k7h115onybd" path="res://stages/modular/parameters/value/modular_value.tscn" id="14_s6su1"]
 [ext_resource type="Resource" uid="uid://svuq6hk23vta" path="res://assets/icon_shapes/shape.tres" id="15_teq7v"]
 [ext_resource type="PackedScene" uid="uid://cdxxrvhageo6i" path="res://stages/modular/parameters/ports/output/modular_output.tscn" id="15_xanbv"]

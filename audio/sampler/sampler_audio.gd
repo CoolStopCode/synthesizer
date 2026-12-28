@@ -9,6 +9,8 @@ extends TonalAudio
 var active_legato : SamplerAudioPolyvoice
 var polyvoices : Array[SamplerAudioPolyvoice]
 
+var current_bend : int
+
 func process(delta : float) -> float:
 	var sum: float = 0.0
 	
@@ -35,7 +37,7 @@ func build() -> void:
 
 func key_pressed(index: int) -> void:
 	var pressed_polyvoice := polyvoices[index]
-	pressed_polyvoice.bend_polyvoice(build_chord(index), 0.0)
+	pressed_polyvoice.bend_polyvoice(build_chord(index, current_bend), 0.0)
 	active_legato = pressed_polyvoice
 	
 	if allocation == Allocation.MONO:
@@ -65,9 +67,9 @@ func key_released(index: int) -> void:
 	var released_polyvoice := polyvoices[index]
 	released_polyvoice.polyvoice_off()
 
-func bend_changed() -> void:
+func bend_changed(bend : int) -> void:
 	var i := 0
 	for polyvoice in polyvoices:
 		if polyvoice.active:
-			polyvoice.bend_polyvoice(build_chord(i), chord_bend_duration)
+			polyvoice.bend_polyvoice(build_chord(i, bend), chord_bend_duration)
 		i += 1

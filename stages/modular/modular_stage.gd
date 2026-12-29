@@ -15,11 +15,11 @@ func load_save(save : ModularSave) -> void:
 	if layout_node: layout_node.queue_free()
 	layout_node = save.to_layout(layout_scene, module_bindings)
 	workspace_node.add_child(layout_node)
-	update_scroll()
+	_on_thumb_position_changed()
 
-func update_scroll() -> void:
-	var minimum_x := scrollbar_node.clamp_thumb_position(Vector2.ZERO).x
-	var maximum_x := scrollbar_node.clamp_thumb_position(scrollbar_node.size).x
+func _on_thumb_position_changed() -> void:
+	var minimum_x := scrollbar_node.get_clamped_thumb_position(Vector2.ZERO).x
+	var maximum_x := scrollbar_node.get_clamped_thumb_position(scrollbar_node.size).x
 	var progress := inverse_lerp(minimum_x, maximum_x, scrollbar_node.thumb_position.x)
 	
 	var scroll_range := layout_width - workspace_node.size.x

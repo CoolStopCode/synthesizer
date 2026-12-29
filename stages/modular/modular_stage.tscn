@@ -106,4 +106,4 @@ thumb_position = Vector2(0, 0)
 palette = ExtResource("17_p8yu3")
 shape = ExtResource("18_p8yu3")
 
-[connection signal="thumb_position_changed" from="workspace/scrollbar" to="." method="update_scroll"]
+[connection signal="thumb_position_changed" from="workspace/scrollbar" to="." method="_on_thumb_position_changed"]

@@ -49,7 +49,7 @@ func _input(event: InputEvent) -> void:
 		if released_connection == null:
 			return
 		
-		if parameter == null:
+		if parameter == null or not parameter is ModularPortElement:
 			modules_layer.stop_highlight()
 			connections_layer.delete_connection(released_connection)
 			return

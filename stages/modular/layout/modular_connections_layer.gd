@@ -50,6 +50,7 @@ func delete_connection(connection : ModularConnection) -> void:
 		connection.output.disconnected.emit()
 		connection.output.connection = null
 	
+	connection.dragging = false
 	connection.queue_free()
 
 func get_dragging_connection() -> ModularConnection:

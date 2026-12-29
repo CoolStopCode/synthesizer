@@ -7,10 +7,10 @@
 script = ExtResource("2")
 background = 36
 shadow = 37
-shadow_pressed = 38
-fill_pressed = 39
-outline_pressed = 39
-fill = 38
+shadow_pressed = -1
+fill_pressed = 38
+outline_pressed = 37
+fill = 39
 outline = 38
 color_palette = ExtResource("1")
 metadata/_custom_type_script = "uid://0nrapcn4wc9i"

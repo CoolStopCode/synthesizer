@@ -18,8 +18,8 @@ func load_save(save : ModularSave) -> void:
 	_on_thumb_position_changed()
 
 func _on_thumb_position_changed() -> void:
-	var minimum_x := scrollbar_node.get_clamped_thumb_position(Vector2.ZERO).x
-	var maximum_x := scrollbar_node.get_clamped_thumb_position(scrollbar_node.size).x
+	var minimum_x := scrollbar_node.get_minimum_thumb_position().x
+	var maximum_x := scrollbar_node.get_maximum_thumb_position().x
 	var progress := inverse_lerp(minimum_x, maximum_x, scrollbar_node.thumb_position.x)
 	
 	var scroll_range := layout_width - workspace_node.size.x

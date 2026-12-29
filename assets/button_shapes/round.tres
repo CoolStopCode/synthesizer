@@ -9,7 +9,7 @@
 script = ExtResource("3_t13er")
 press_offset = Vector2(0, 1)
 shadow_texture = ExtResource("4_t13er")
-margin = 6
+margin = 5
 fill = ExtResource("1_d5hjj")
 outline = ExtResource("2_t13er")
 metadata/_custom_type_script = "uid://bgy15ygymshne"

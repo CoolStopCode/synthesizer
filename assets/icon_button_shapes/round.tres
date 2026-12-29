@@ -9,7 +9,7 @@
 script = ExtResource("3_duxmo")
 press_offset = Vector2(0, 1)
 shadow_texture = ExtResource("4_y6q8t")
-margin = 6
+margin = 5
 fill = ExtResource("1_duxmo")
 outline = ExtResource("2_5sw1l")
 metadata/_custom_type_script = "uid://co3dtvdmf5w5"

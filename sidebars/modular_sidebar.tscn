@@ -10,7 +10,7 @@
 [ext_resource type="Resource" uid="uid://bm06v27bgrpyg" path="res://assets/icon_button_palettes/blue.tres" id="7_0lybw"]
 [ext_resource type="Texture2D" uid="uid://476fe1fbyeb3" path="res://assets/icons/12x12/layers.png" id="8_u6yr5"]
 [ext_resource type="Texture2D" uid="uid://coiy8mhs5bio2" path="res://assets/icons/6x6/squares.png" id="10_lr6tt"]
-[ext_resource type="Resource" uid="uid://r7afye83c83m" path="res://assets/icon_button_palettes/light_gray.tres" id="11_yf85s"]
+[ext_resource type="Resource" uid="uid://r7afye83c83m" path="res://assets/icon_button_palettes/slate.tres" id="11_yf85s"]
 [ext_resource type="Texture2D" uid="uid://dkk3b5b6ywxvu" path="res://assets/icons/6x6/metronome.png" id="12_tj7ww"]
 [ext_resource type="Texture2D" uid="uid://h6po6smca61m" path="res://assets/icons/6x6/gear.png" id="13_j8jcf"]
 

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cgj7541qkkgr7" path="res://stages/modular/modules/output/modular_output_module.gd" id="1_5424x"]
 [ext_resource type="PackedScene" uid="uid://c6dcmfrm4mrdl" path="res://elements/box/box.tscn" id="2_us0cl"]
-[ext_resource type="Resource" uid="uid://cc4grmppltfe8" path="res://assets/box_palettes/dark_gray.tres" id="3_5424x"]
+[ext_resource type="Resource" uid="uid://cc4grmppltfe8" path="res://assets/box_palettes/charcoal.tres" id="3_5424x"]
 [ext_resource type="Resource" uid="uid://dtv20xpa11db4" path="res://assets/box_shapes/square.tres" id="4_hl2sb"]
 [ext_resource type="Resource" uid="uid://eyq1f4ehaiou" path="res://stages/modular/parameters/ports/palettes/audio.tres" id="6_a7t52"]
 [ext_resource type="Texture2D" uid="uid://cdbx3hhqsbcpx" path="res://assets/icons/6x6/note.png" id="6_y58q6"]
@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://nvxy80mgr217" path="res://stages/modular/parameters/ports/input/modular_input.tscn" id="8_fwssb"]
 [ext_resource type="PackedScene" uid="uid://cvda00jw2nwgn" path="res://elements/icon/icon.tscn" id="10_hl2sb"]
 [ext_resource type="Texture2D" uid="uid://cykm1pdlv5fo0" path="res://stages/modular/modules/output/small_speaker.png" id="10_uv7ff"]
-[ext_resource type="Resource" uid="uid://di1tokpfsdjrt" path="res://assets/icon_palettes/dark_gray.tres" id="11_a7t52"]
+[ext_resource type="Resource" uid="uid://di1tokpfsdjrt" path="res://assets/icon_palettes/charcoal.tres" id="11_a7t52"]
 [ext_resource type="Texture2D" uid="uid://ba0d151vwsbah" path="res://stages/modular/modules/output/big_speaker.png" id="11_jgqe3"]
 [ext_resource type="Resource" uid="uid://svuq6hk23vta" path="res://assets/icon_shapes/shape.tres" id="12_6vbvd"]
 [ext_resource type="PackedScene" uid="uid://dn5dkawkq887m" path="res://stages/modular/inspector/inspector.tscn" id="14_ubyby"]

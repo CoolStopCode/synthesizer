@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ScrollbarPalette" format=3 uid="uid://cmk9ad41m5ym"]
+[gd_resource type="Resource" script_class="ScrollbarPalette" format=3 uid="uid://cmlaad41m5ym"]
 
 [ext_resource type="ColorPalette" uid="uid://bdtfvoqee84wr" path="res://assets/apollo.tres" id="1"]
 [ext_resource type="Script" uid="uid://0nrapcn4wc9i" path="res://elements/scrollbar/scrollbar_palette.gd" id="2"]

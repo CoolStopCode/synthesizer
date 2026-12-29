@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://s4gp6gld61cq" path="res://stages/modular/modules/arithmetic/modular_arithmetic_module.gd" id="1_cdra5"]
 [ext_resource type="PackedScene" uid="uid://c6dcmfrm4mrdl" path="res://elements/box/box.tscn" id="2_vbqc0"]
-[ext_resource type="Resource" uid="uid://cc4grmppltfe8" path="res://assets/box_palettes/dark_gray.tres" id="3_k5jjj"]
+[ext_resource type="Resource" uid="uid://cc4grmppltfe8" path="res://assets/box_palettes/charcoal.tres" id="3_k5jjj"]
 [ext_resource type="PackedScene" uid="uid://b8mayuqirfhew" path="res://stages/modular/parameters/button/modular_button.tscn" id="4_iqcw7"]
 [ext_resource type="Resource" uid="uid://dtv20xpa11db4" path="res://assets/box_shapes/square.tres" id="4_q300q"]
 [ext_resource type="PackedScene" uid="uid://nvxy80mgr217" path="res://stages/modular/parameters/ports/input/modular_input.tscn" id="5_yvd3p"]
@@ -17,7 +17,7 @@
 [ext_resource type="Resource" uid="uid://bqrmrn1bb8tup" path="res://stages/modular/parameters/ports/input/shape/input.tres" id="14_vbqc0"]
 [ext_resource type="Resource" uid="uid://dct6ffrfc3euk" path="res://stages/modular/parameters/ports/output/shape/output.tres" id="16_airtu"]
 [ext_resource type="PackedScene" uid="uid://cvda00jw2nwgn" path="res://elements/icon/icon.tscn" id="17_8i7h5"]
-[ext_resource type="Resource" uid="uid://di1tokpfsdjrt" path="res://assets/icon_palettes/dark_gray.tres" id="17_vbqc0"]
+[ext_resource type="Resource" uid="uid://di1tokpfsdjrt" path="res://assets/icon_palettes/charcoal.tres" id="17_vbqc0"]
 [ext_resource type="Texture2D" uid="uid://bbqjieuoxg4pq" path="res://assets/icons/6x6/equals.png" id="18_ol42g"]
 [ext_resource type="Resource" uid="uid://svuq6hk23vta" path="res://assets/icon_shapes/shape.tres" id="19_ok2wu"]
 [ext_resource type="PackedScene" uid="uid://dn5dkawkq887m" path="res://stages/modular/inspector/inspector.tscn" id="21_f5mpt"]

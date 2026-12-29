@@ -46,10 +46,16 @@ func _input(event: InputEvent) -> void:
 func to_local_position(viewport_position : Vector2) -> Vector2:
 	return get_global_transform_with_canvas().affine_inverse() * viewport_position
 
-func get_clamped_thumb_position(unclamped_position : Vector2) -> Vector2:
-	var minimum := Vector2(shape.padding_left, shape.padding_top)
+func get_minimum_thumb_position() -> Vector2:
+	return Vector2(shape.padding_left, shape.padding_top)
+
+func get_maximum_thumb_position() -> Vector2:
+	var minimum := get_minimum_thumb_position()
 	var maximum := size - thumb_size - Vector2(shape.padding_right, shape.padding_bottom)
-	return unclamped_position.clamp(minimum, maximum.max(minimum))
+	return maximum.max(minimum)
+
+func get_clamped_thumb_position(unclamped_position : Vector2) -> Vector2:
+	return unclamped_position.clamp(get_minimum_thumb_position(), get_maximum_thumb_position())
 
 func update() -> void:
 	thumb_position = get_clamped_thumb_position(thumb_position)

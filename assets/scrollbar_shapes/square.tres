@@ -10,10 +10,7 @@
 script = ExtResource("3")
 background_margin = 2
 background = ExtResource("5")
-padding_top = 1
 padding_bottom = 1
-padding_left = 1
-padding_right = 1
 press_offset = Vector2(0, 1)
 shadow_texture = ExtResource("4")
 margin = 1

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bwytj44u02sb7" path="res://stages/modular/modules/oscillator/modular_oscillator_module.gd" id="1_j4yec"]
 [ext_resource type="PackedScene" uid="uid://c6dcmfrm4mrdl" path="res://elements/box/box.tscn" id="2_j4yec"]
-[ext_resource type="Resource" uid="uid://du04fwi5v0lh2" path="res://assets/box_palettes/light_gray.tres" id="3_j4yec"]
+[ext_resource type="Resource" uid="uid://du04fwi5v0lh2" path="res://assets/box_palettes/slate.tres" id="3_j4yec"]
 [ext_resource type="Resource" uid="uid://dtv20xpa11db4" path="res://assets/box_shapes/square.tres" id="4_vxub4"]
 [ext_resource type="PackedScene" uid="uid://b2xwinqql82b3" path="res://stages/modular/parameters/ports/dial/modular_dial.tscn" id="5_byplo"]
 [ext_resource type="Resource" uid="uid://t30i7idqdv6p" path="res://stages/modular/parameters/ports/dial/palettes/float.tres" id="6_j4yec"]

@@ -6,13 +6,24 @@ extends Stage
 @export_group("private")
 @export var module_bindings : Dictionary[int, PackedScene]
 @export var workspace_node : Control
+@export var scrollbar_node : ScrollbarElement
 @export var layout_node : ModularLayout
 @export var layout_scene : PackedScene
+@export var layout_width : float = 600.0
 
 func load_save(save : ModularSave) -> void:
 	if layout_node: layout_node.queue_free()
 	layout_node = save.to_layout(layout_scene, module_bindings)
 	workspace_node.add_child(layout_node)
+	update_scroll()
+
+func update_scroll() -> void:
+	var minimum_x := scrollbar_node.clamp_thumb_position(Vector2.ZERO).x
+	var maximum_x := scrollbar_node.clamp_thumb_position(scrollbar_node.size).x
+	var progress := inverse_lerp(minimum_x, maximum_x, scrollbar_node.thumb_position.x)
+	
+	var scroll_range := layout_width - workspace_node.size.x
+	layout_node.position.x = -progress * scroll_range
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("Debug"):

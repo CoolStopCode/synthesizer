@@ -22,10 +22,11 @@ connections_layer = NodePath("connections_layer")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1320678991]
 repeat_size = Vector2(160, 0)
-repeat_times = 5
+repeat_times = 4
 
 [node name="TextureRect" type="TextureRect" parent="Parallax2D" unique_id=367687238]
-offset_right = 160.0
+offset_left = 320.0
+offset_right = 480.0
 offset_bottom = 88.0
 texture = ExtResource("2_o4o6y")
 

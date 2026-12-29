@@ -1,6 +1,8 @@
 class_name ScrollbarElement
 extends Element
 
+signal thumb_position_changed
+
 @export var thumb_size : Vector2 = Vector2(12, 4):
 	set(value):
 		thumb_size = value
@@ -19,6 +21,7 @@ var is_dragging : bool = false
 var drag_index : int = -1
 var drag_offset : Vector2
 var is_updating : bool = false
+var last_thumb_position : Vector2 = Vector2.ZERO
 
 func _enter_tree() -> void:
 	if thumb_node == null:
@@ -78,6 +81,10 @@ func update() -> void:
 	is_updating = true
 	thumb_position = clamp_thumb_position(thumb_position)
 	is_updating = false
+	
+	if thumb_position != last_thumb_position:
+		last_thumb_position = thumb_position
+		thumb_position_changed.emit()
 	
 	background_node.patch_margin_top    = shape.background_margin
 	background_node.patch_margin_bottom = shape.background_margin

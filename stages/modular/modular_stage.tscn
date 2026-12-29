@@ -19,7 +19,7 @@
 [ext_resource type="Resource" uid="uid://omy4mbf3uq07" path="res://assets/scrollbar_palettes/black.tres" id="17_p8yu3"]
 [ext_resource type="Resource" uid="uid://d0lq3l7m2x8ka" path="res://assets/scrollbar_shapes/soft.tres" id="18_p8yu3"]
 
-[node name="modular_stage" type="Control" unique_id=1342845703 node_paths=PackedStringArray("workspace_node")]
+[node name="modular_stage" type="Control" unique_id=1342845703 node_paths=PackedStringArray("workspace_node", "scrollbar_node")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,6 +39,7 @@ module_bindings = Dictionary[int, PackedScene]({
 7: ExtResource("6_ww3cs")
 })
 workspace_node = NodePath("workspace")
+scrollbar_node = NodePath("workspace/scrollbar")
 layout_scene = ExtResource("7_7ofq1")
 
 [node name="left" type="Control" parent="." unique_id=1933782768]
@@ -100,6 +101,9 @@ anchor_bottom = 0.0
 offset_top = 2.0
 offset_bottom = 10.0
 grow_vertical = 1
-thumb_size = Vector2(12, 7)
+thumb_size = Vector2(24, 7)
+thumb_position = Vector2(0, 0)
 palette = ExtResource("17_p8yu3")
 shape = ExtResource("18_p8yu3")
+
+[connection signal="thumb_position_changed" from="workspace/scrollbar" to="." method="update_scroll"]

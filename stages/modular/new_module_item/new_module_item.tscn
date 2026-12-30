@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dq3ijw4ibg067"]
+
+[ext_resource type="LabelSettings" uid="uid://d0kws5alkuuv1" path="res://assets/fonts/synmin.tres" id="1_g8tyb"]
+[ext_resource type="Script" uid="uid://cgtej2tqlrl6j" path="res://stages/modular/new_module_item/new_module_item.gd" id="1_k2ccx"]
+
+[node name="new_module_item" type="Control" unique_id=819872096 node_paths=PackedStringArray("module_container", "label")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 87.0
+offset_bottom = 46.0
+script = ExtResource("1_k2ccx")
+module_container = NodePath("module_container")
+label = NodePath("label")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1128147046]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 1, 1)
+
+[node name="module_container" type="Control" parent="." unique_id=861127229]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="label" type="Label" parent="." unique_id=754946912]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -5.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "module_name"
+label_settings = ExtResource("1_g8tyb")
+vertical_alignment = 1

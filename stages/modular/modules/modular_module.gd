@@ -3,6 +3,7 @@ extends Control
 
 signal deleted
 
+@export var string_name : String
 @export var id : int
 @export var parameters : Array[ModularParameterElement]
 @export var outputs : Array[ModularOutputElement]

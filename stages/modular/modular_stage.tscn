@@ -21,6 +21,7 @@
 [ext_resource type="Resource" uid="uid://omy4mbf3uq07" path="res://assets/scrollbar_palettes/black.tres" id="17_p8yu3"]
 [ext_resource type="Resource" uid="uid://cjsydqa4sijte" path="res://assets/icon_button_shapes/square.tres" id="17_ww3cs"]
 [ext_resource type="Resource" uid="uid://d0lq3l7m2x8ka" path="res://assets/scrollbar_shapes/soft.tres" id="18_p8yu3"]
+[ext_resource type="PackedScene" uid="uid://dq3ijw4ibg067" path="res://stages/modular/new_module_item/new_module_item.tscn" id="22_jykjx"]
 
 [node name="modular_stage" type="Control" unique_id=1342845703 node_paths=PackedStringArray("workspace_node", "scrollbar_node", "layout_node")]
 layout_mode = 3
@@ -98,7 +99,7 @@ offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="icon_button" parent="workspace" unique_id=1261599321 instance=ExtResource("12_p8yu3")]
+[node name="new_module" parent="workspace" unique_id=1261599321 instance=ExtResource("12_p8yu3")]
 layout_mode = 1
 offset_top = 2.0
 offset_right = 24.0
@@ -116,12 +117,56 @@ offset_top = 3.0
 offset_right = -1.0
 offset_bottom = 13.0
 grow_vertical = 1
-thumb_size = Vector2(36, 9)
+thumb_size = Vector2(36, 10)
 thumb_position = Vector2(0, 0)
 palette = ExtResource("17_p8yu3")
 shape = ExtResource("18_p8yu3")
 
 [node name="modular_layout" parent="workspace" unique_id=330153262 instance=ExtResource("7_7ofq1")]
 layout_mode = 1
+
+[node name="new_module_menu" type="Control" parent="workspace" unique_id=1553214906]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -40.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="workspace/new_module_menu" unique_id=859769189]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6627451)
+
+[node name="arithmatic" parent="workspace/new_module_menu" unique_id=819872096 instance=ExtResource("22_jykjx")]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 60.0
+offset_bottom = 25.0
+module = ExtResource("6_ww3cs")
+
+[node name="envelope" parent="workspace/new_module_menu" unique_id=301317641 instance=ExtResource("22_jykjx")]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 27.0
+offset_right = 76.0
+offset_bottom = 66.0
+module = ExtResource("5_babmn")
+
+[node name="envelope2" parent="workspace/new_module_menu" unique_id=1608880813 instance=ExtResource("22_jykjx")]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 2.0
+offset_right = 104.0
+offset_bottom = 25.0
+module = ExtResource("4_p8yu3")
 
 [connection signal="thumb_position_changed" from="workspace/scrollbar" to="." method="_on_thumb_position_changed"]

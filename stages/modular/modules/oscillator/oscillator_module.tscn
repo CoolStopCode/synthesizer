@@ -25,6 +25,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 16.0
 script = ExtResource("1_j4yec")
+string_name = "Oscillator"
 id = 2
 parameters = [NodePath("frequency"), null, NodePath("waveform")]
 outputs = [NodePath("sample")]

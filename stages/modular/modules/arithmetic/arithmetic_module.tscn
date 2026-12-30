@@ -28,6 +28,7 @@ anchors_preset = 0
 offset_right = 56.0
 offset_bottom = 16.0
 script = ExtResource("1_cdra5")
+string_name = "Arithmatic"
 id = 7
 parameters = [NodePath("operand_a"), NodePath("operand_b"), NodePath("operation")]
 outputs = [NodePath("result")]

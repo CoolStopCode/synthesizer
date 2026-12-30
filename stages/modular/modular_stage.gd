@@ -12,9 +12,11 @@ extends Stage
 @export var layout_width : float = 600.0
 
 func load_save(save : ModularSave) -> void:
+	var layout_layer_index := layout_node.get_index()
 	if layout_node: layout_node.queue_free()
 	layout_node = save.to_layout(layout_scene, module_bindings)
 	workspace_node.add_child(layout_node)
+	workspace_node.move_child(layout_node, layout_layer_index)
 	_on_thumb_position_changed()
 
 func _on_thumb_position_changed() -> void:

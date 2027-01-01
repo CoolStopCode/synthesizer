@@ -17,7 +17,6 @@ offset_bottom = 48.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_acfo5")
-input_enabled = true
 modules_layer = NodePath("modules_layer")
 connections_layer = NodePath("connections_layer")
 

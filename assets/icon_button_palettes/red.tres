@@ -7,6 +7,8 @@
 script = ExtResource("1_lkaqq")
 icon = 26
 icon_pressed = 25
+highlight_icon = 45
+highlight_outline = 26
 shadow = 25
 shadow_pressed = -1
 fill_pressed = 26

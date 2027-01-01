@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("2_jfu3p")
 icon = 1
+highlight_icon = 45
+highlight_outline = 1
 shadow_pressed = -1
 fill_pressed = 1
 fill = 2

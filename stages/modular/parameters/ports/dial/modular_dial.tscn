@@ -99,4 +99,5 @@ texture = ExtResource("9_0hkuq")
 
 [connection signal="connected" from="." to="." method="_on_connected"]
 [connection signal="disconnected" from="." to="." method="_on_disconnected"]
-[connection signal="pressed" from="." to="." method="_on_pressed"]
+[connection signal="down" from="." to="." method="_on_down"]
+[connection signal="up" from="." to="." method="_on_up"]

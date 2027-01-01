@@ -1,6 +1,10 @@
 @abstract class_name ModularParameterElement
 extends Element
 
+signal down
+signal up
+signal press
+
 @export var value : float
 
 @abstract func get_value() -> float

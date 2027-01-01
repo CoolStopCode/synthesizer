@@ -1,11 +1,16 @@
 class_name ModularLayout
 extends Control
 
+@export var input_enabled : bool
+
 @export var modules_layer : ModularModulesLayer
 @export var connections_layer : ModularConnectionsLayer
 
+var active_parameter : ModularParameterElement
+
 func _input(event: InputEvent) -> void:
 	if not event is InputEventScreenTouch: return
+	if not input_enabled: return
 	
 	var module    := modules_layer.get_module_at(event.position)
 	var parameter := module.get_parameter_at(event.position) if module else null
@@ -19,31 +24,35 @@ func _input(event: InputEvent) -> void:
 		
 		if parameter == null:
 			module.open_inspector()
-		
-		if not parameter is ModularPortElement:
 			return
 		
-		if parameter.has_connection():
-			var opposite : ModularPortElement
-			if parameter is ModularInputElement:
-				opposite = parameter.connection.output
+		active_parameter = parameter
+		parameter.down.emit()
+		
+		if parameter is ModularPortElement:
+			if parameter.has_connection():
+				var opposite : ModularPortElement
+				if parameter is ModularInputElement:
+					opposite = parameter.connection.output
+				else:
+					opposite = parameter.connection.input
+				
+				parameter.connection.dragging = true
+				parameter.connection.disconnect_port(parameter)
+				
+				modules_layer.start_highlight_from(opposite)
 			else:
-				opposite = parameter.connection.input
-			
-			parameter.connection.dragging = true
-			parameter.connection.disconnect_port(parameter)
-			
-			modules_layer.start_highlight_from(opposite)
-		else:
-			if parameter.can_create_connection:
-				modules_layer.start_highlight_from(parameter)
-				connections_layer.create_dragging_connection(parameter)
-			else:
-				parameter.pressed.emit(event)
-	
-	
+				if parameter.can_create_connection:
+					modules_layer.start_highlight_from(parameter)
+					connections_layer.create_dragging_connection(parameter)
 	
 	if not event.is_pressed():
+		if active_parameter:
+			active_parameter.up.emit()
+			if active_parameter.contains_point(event.position):
+				active_parameter.press.emit()
+			active_parameter = null
+		
 		var released_connection := connections_layer.get_dragging_connection()
 		
 		if released_connection == null:

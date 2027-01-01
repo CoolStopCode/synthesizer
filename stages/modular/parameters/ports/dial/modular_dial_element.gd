@@ -11,25 +11,24 @@ extends ModularInputElement
 @export_group("private")
 @export var notch_node : TextureRect
 
-var previous_mouse_position : Vector2
 var is_dragging : bool = false
 var raw_rotation : float
 
 func _input(event: InputEvent) -> void:
-	if not (event is InputEventScreenDrag or event is InputEventScreenTouch): return
-	
 	if not is_dragging:
 		return
-	
-	if event is InputEventScreenDrag:
-		raw_rotation += (event.position - previous_mouse_position).x * rotation_speed
-		previous_mouse_position = event.position
-		dial_rotation = clamp(raw_rotation, minimum_rotation, maximum_rotation)
-		notch_node.rotation = dial_rotation
 	
 	if event is InputEventScreenTouch:
 		if not event.is_pressed():
 			is_dragging = false
+		return
+	
+	if not event is InputEventScreenDrag:
+		return
+	
+	raw_rotation += event.relative.x * rotation_speed
+	dial_rotation = clamp(raw_rotation, minimum_rotation, maximum_rotation)
+	notch_node.rotation = dial_rotation
 
 func set_value(_value : float) -> void:
 	value = _value
@@ -47,11 +46,6 @@ func _on_disconnected() -> void:
 
 func _on_connected() -> void:
 	update()
-
-func _on_pressed(event: InputEvent) -> void:
-	previous_mouse_position = event.position
-	raw_rotation = dial_rotation
-	is_dragging = true
 
 func update() -> void:
 	super()
@@ -87,3 +81,13 @@ func update() -> void:
 		body_node.self_modulate    = palette.get_body_color()
 		rim_node.self_modulate     = palette.get_rim_color()
 		hole_node.self_modulate    = palette.get_hole_color()
+
+func _on_down() -> void:
+	if has_connection():
+		return
+	
+	raw_rotation = dial_rotation
+	is_dragging = true
+
+func _on_up() -> void:
+	is_dragging = false

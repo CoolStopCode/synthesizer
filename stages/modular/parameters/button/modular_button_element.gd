@@ -13,7 +13,14 @@ func _ready() -> void:
 	button_node.shape = shape
 	update()
 
-func _on_button_pressed() -> void:
+func _on_down() -> void:
+	button_node.down()
+
+func _on_up() -> void:
+	button_node.up()
+
+func _on_press() -> void:
+	button_node.press()
 	var new_value := float((int(value) + 1) % icons.size())
 	value = new_value
 	update()

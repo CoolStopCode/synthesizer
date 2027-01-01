@@ -23,19 +23,31 @@ func _on_gui_input(event: InputEvent) -> void:
 		return
 	
 	if event.pressed:
-		is_pressed = true
-		button_down.emit()
-		tooltip_timer_node.start()
+		down()
 	else:
-		if is_pressed:
-			is_pressed = false
-			button_up.emit()
-			tooltip_timer_node.stop()
-			tooltip_container_node.hide()
-			if Rect2(Vector2.ZERO, size).has_point(event.position):
-				pressed.emit()
-	
+		if not is_pressed: return
+		up()
+		if Rect2(Vector2.ZERO, size).has_point(event.position):
+			press()
+
+func down() -> void:
+	is_pressed = true
+	button_down.emit()
+	tooltip_timer_node.start()
 	update()
+
+func up() -> void:
+	if not is_pressed:
+		return
+	
+	is_pressed = false
+	button_up.emit()
+	tooltip_timer_node.stop()
+	tooltip_container_node.hide()
+	update()
+
+func press() -> void:
+	pressed.emit()
 
 func update() -> void:
 	super()

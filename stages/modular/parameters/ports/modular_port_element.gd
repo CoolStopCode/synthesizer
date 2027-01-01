@@ -13,7 +13,6 @@ extends ModularParameterElement
 var connection : ModularConnection
 var is_highlighted : bool
 
-signal pressed(event : InputEvent)
 signal connected
 signal disconnected
 

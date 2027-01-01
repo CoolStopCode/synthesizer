@@ -1,5 +1,8 @@
 shader_type canvas_item;
 
+// When disabled, only the four orthogonal neighbors contribute to the outline.
+const bool OUTLINE_CORNERS = false;
+
 uniform bool highlighted = false;
 uniform vec4 outline_color : source_color = vec4(1.0);
 
@@ -34,6 +37,9 @@ void fragment() {
 		for (int x = -1; x <= 1 && !outline; x++) {
 			for (int y = -1; y <= 1 && !outline; y++) {
 				if (x == 0 && y == 0) {
+					continue;
+				}
+				if (!OUTLINE_CORNERS && x != 0 && y != 0) {
 					continue;
 				}
 

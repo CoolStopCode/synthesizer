@@ -9,6 +9,12 @@ signal delete_pressed
 @export var delete_button : ButtonElement
 @export var info_button : ButtonElement
 
+func open():
+	show()
+
+func close():
+	hide()
+
 func _ready() -> void:
 	if not can_delete:
 		delete_button.queue_free()

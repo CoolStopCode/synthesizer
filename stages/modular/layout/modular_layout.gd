@@ -24,6 +24,7 @@ func _input(event: InputEvent) -> void:
 		
 		if parameter == null:
 			module.open_inspector()
+			get_viewport().set_input_as_handled()
 			return
 		
 		active_parameter = parameter

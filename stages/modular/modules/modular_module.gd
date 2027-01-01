@@ -15,10 +15,10 @@ func is_inspector_open() -> bool:
 	return inspector_node.visible
 
 func open_inspector() -> void:
-	inspector_node.show()
+	inspector_node.open()
 
 func close_inspector() -> void:
-	inspector_node.hide()
+	inspector_node.close()
 
 func get_parameter_at(point : Vector2) -> ModularParameterElement:
 	for parameter in parameters:

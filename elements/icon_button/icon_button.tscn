@@ -12,7 +12,7 @@
 resource_local_to_scene = true
 shader = ExtResource("6_hlout")
 shader_parameter/highlighted = false
-shader_parameter/highlight_outline = Color(1, 1, 1, 1)
+shader_parameter/outline_color = Color(1, 1, 1, 1)
 
 [node name="icon_button" type="Control" unique_id=1808281601 node_paths=PackedStringArray("icon_node", "tooltip_timer_node", "tooltip_container_node", "tooltip_label_node", "press_container_node", "shadow_node", "fill_node", "outline_node")]
 layout_mode = 3

@@ -1,7 +1,7 @@
 shader_type canvas_item;
 
 uniform bool highlighted = false;
-uniform vec4 highlight_outline : source_color = vec4(1.0);
+uniform vec4 outline_color : source_color = vec4(1.0);
 
 varying vec4 icon_tint;
 varying vec2 local_position;
@@ -45,7 +45,7 @@ void fragment() {
 		}
 
 		if (outline) {
-			result = highlight_outline;
+			result = outline_color;
 		}
 	}
 

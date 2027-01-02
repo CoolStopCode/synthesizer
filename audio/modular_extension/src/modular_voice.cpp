@@ -246,7 +246,7 @@ void ModularVoice::process_oscillator_module(
     double phase     = read_memory(m.module_offset + 1, memory_data);
     int    waveform  = double_to_int(read_memory(m.module_offset + 2, memory_data));
 
-    double next_phase = std::fmod(phase + Math_TAU * frequency * delta, Math_TAU);
+    double next_phase = std::fmod(phase + godot::Math::TAU * frequency * delta, godot::Math::TAU);
     write_memory(m.module_offset + 1, next_phase, memory_data);
 
     double sample = 0.0;

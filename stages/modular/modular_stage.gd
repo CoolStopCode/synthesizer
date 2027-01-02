@@ -16,11 +16,10 @@ func _on_new_menu_close_button_pressed() -> void:
 	new_menu_node.close()
 
 func _input(event: InputEvent) -> void:
-	pass
-	#if Input.is_action_just_pressed("Debug"):
-	#	var audio_layout := layout_node.to_voice_layout()
-	#	audio.voice_layout = audio_layout
-	#	audio.build()
+	if Input.is_action_just_pressed("Debug"):
+		var audio_layout := workspace_node.layout_node.to_voice_layout()
+		audio.voice_layout = audio_layout
+		audio.build()
 
 func _ready() -> void:
 	workspace_node.load_save(preload("res://stages/modular/save/default_save.tres"))

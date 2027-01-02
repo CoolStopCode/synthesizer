@@ -1,0 +1,3 @@
+[submodule "audio/modular_extension/godot-cpp"]
+	path = audio/modular_extension/godot-cpp
+	url = https://github.com/godotengine/godot-cpp.git

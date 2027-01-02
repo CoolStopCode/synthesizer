@@ -9,17 +9,18 @@
 [ext_resource type="LabelSettings" uid="uid://d0kws5alkuuv1" path="res://assets/fonts/synmin.tres" id="6_ro0i0"]
 [ext_resource type="Shader" uid="uid://umsp3gomm33d" path="res://elements/icon_button/icon_outline.gdshader" id="7_hlout"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4krde"]
-shader = ExtResource("6_33l1a")
-shader_parameter/progress = 0.0
-shader_parameter/start = 0.0
-shader_parameter/size = Vector2(12, 12)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_highlight"]
 resource_local_to_scene = true
 shader = ExtResource("7_hlout")
 shader_parameter/highlighted = false
 shader_parameter/outline_color = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4krde"]
+resource_local_to_scene = true
+shader = ExtResource("6_33l1a")
+shader_parameter/progress = 0.0
+shader_parameter/start = 0.0
+shader_parameter/size = Vector2(12, 12)
 
 [node name="hold_button" type="Control" unique_id=475788043 node_paths=PackedStringArray("progress_node", "icon_node", "tooltip_timer_node", "tooltip_container_node", "tooltip_label_node", "press_container_node", "shadow_node", "fill_node", "outline_node")]
 layout_mode = 3

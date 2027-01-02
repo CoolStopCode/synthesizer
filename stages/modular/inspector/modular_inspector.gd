@@ -26,5 +26,5 @@ func _input(event: InputEvent) -> void:
 		if not get_global_rect().has_point(event.position):
 			hide()
 
-func _on_delete_pressed() -> void:
+func _on_delete_triggered() -> void:
 	delete_pressed.emit()

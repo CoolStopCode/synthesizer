@@ -23,6 +23,7 @@ func _ready() -> void:
 	super()
 
 func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree(): return
 	if not (event is InputEventScreenTouch or event is InputEventScreenDrag): return
 	
 	if event is InputEventScreenTouch:

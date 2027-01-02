@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://c0k7xxylanvda" path="res://assets/icons/6x6/trash.png" id="13_56agl"]
 [ext_resource type="Resource" uid="uid://r7afye83c83m" path="res://assets/icon_button_palettes/slate.tres" id="14_qmg6p"]
 [ext_resource type="Resource" uid="uid://cu8s83dh64jqf" path="res://assets/icon_button_shapes/round.tres" id="15_ww3cs"]
+[ext_resource type="Script" uid="uid://coyp4jof2jsyt" path="res://stages/modular/modular_workspace.gd" id="16_0f22e"]
 [ext_resource type="Texture2D" uid="uid://bd00mv51y50hi" path="res://assets/icons/6x6/add.png" id="16_babmn"]
 [ext_resource type="PackedScene" uid="uid://nlre1ph224eq" path="res://elements/scrollbar/scrollbar.tscn" id="16_qmg6p"]
 [ext_resource type="Resource" uid="uid://d02jufggqx4ec" path="res://assets/icon_button_palettes/black.tres" id="17_7ofq1"]
@@ -22,40 +23,27 @@
 [ext_resource type="Resource" uid="uid://cjsydqa4sijte" path="res://assets/icon_button_shapes/square.tres" id="17_ww3cs"]
 [ext_resource type="Resource" uid="uid://d0lq3l7m2x8ka" path="res://assets/scrollbar_shapes/soft.tres" id="18_p8yu3"]
 [ext_resource type="PackedScene" uid="uid://dq3ijw4ibg067" path="res://stages/modular/new_module_item/new_module_item.tscn" id="22_jykjx"]
+[ext_resource type="Script" uid="uid://cyaf8ib76uq3o" path="res://stages/modular/modular_new_menu.gd" id="23_d3470"]
 
-[node name="modular_stage" type="Control" unique_id=1342845703 node_paths=PackedStringArray("workspace_node", "scrollbar_node", "new_module_button_node", "new_module_menu_node", "layout_node")]
+[node name="modular_stage" type="Control" unique_id=1342845703 node_paths=PackedStringArray("workspace_node", "new_menu_node")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3r4wd")
-module_bindings = Dictionary[int, PackedScene]({
-0: ExtResource("2_qmg6p"),
-1: ExtResource("3_hft8a"),
-2: ExtResource("4_p8yu3"),
-3: null,
-4: ExtResource("5_babmn"),
-5: null,
-6: null,
-7: ExtResource("6_ww3cs")
-})
 workspace_node = NodePath("workspace")
-scrollbar_node = NodePath("workspace/scrollbar")
-new_module_button_node = NodePath("workspace/new_module")
-new_module_menu_node = NodePath("workspace/new_module_menu")
-layout_node = NodePath("workspace/modular_layout")
-layout_scene = ExtResource("7_7ofq1")
+new_menu_node = NodePath("new_menu")
 
 [node name="left" type="Control" parent="." unique_id=1933782768]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
-offset_top = 2.0
-offset_right = 14.0
-offset_bottom = -2.0
+offset_left = 2.0
+offset_top = 7.0
+offset_right = 16.0
+offset_bottom = -7.0
 grow_vertical = 2
 
 [node name="delete" parent="left" unique_id=475788043 instance=ExtResource("8_hasmv")]
@@ -90,35 +78,56 @@ tooltip = "Save"
 palette = ExtResource("14_qmg6p")
 shape = ExtResource("15_ww3cs")
 
-[node name="workspace" type="Control" parent="." unique_id=1472975863]
+[node name="workspace" type="Control" parent="." unique_id=1472975863 node_paths=PackedStringArray("new_menu_open_button_node", "scrollbar_node", "layout_node")]
 clip_contents = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 16.0
-offset_bottom = 4.0
+offset_left = 18.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("16_0f22e")
+module_bindings = Dictionary[int, PackedScene]({
+0: ExtResource("2_qmg6p"),
+1: ExtResource("3_hft8a"),
+2: ExtResource("4_p8yu3"),
+3: null,
+4: ExtResource("5_babmn"),
+5: null,
+6: null,
+7: ExtResource("6_ww3cs")
+})
+new_menu_open_button_node = NodePath("new_menu_open_button")
+scrollbar_node = NodePath("scrollbar")
+layout_node = NodePath("modular_layout")
+layout_scene = ExtResource("7_7ofq1")
 
-[node name="new_module" parent="workspace" unique_id=1261599321 instance=ExtResource("12_p8yu3")]
+[node name="new_menu_open_button" parent="workspace" unique_id=1261599321 instance=ExtResource("12_p8yu3")]
 layout_mode = 1
-offset_top = 2.0
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -50.0
 offset_right = 24.0
-offset_bottom = 14.0
+offset_bottom = -38.0
+grow_vertical = 2
 icon = ExtResource("16_babmn")
 palette = ExtResource("17_7ofq1")
 shape = ExtResource("17_ww3cs")
 
 [node name="scrollbar" parent="workspace" unique_id=1478325110 instance=ExtResource("16_qmg6p")]
 layout_mode = 1
-anchors_preset = 10
-anchor_bottom = 0.0
+anchors_preset = 14
+anchor_top = 0.5
+anchor_bottom = 0.5
 offset_left = 25.0
-offset_top = 3.0
+offset_top = -49.0
 offset_right = -1.0
-offset_bottom = 13.0
-grow_vertical = 1
+offset_bottom = -39.0
 thumb_size = Vector2(36, 10)
 thumb_position = Vector2(0, 0)
 palette = ExtResource("17_p8yu3")
@@ -127,50 +136,74 @@ shape = ExtResource("18_p8yu3")
 [node name="modular_layout" parent="workspace" unique_id=330153262 instance=ExtResource("7_7ofq1")]
 layout_mode = 1
 
-[node name="new_module_menu" type="Control" parent="workspace" unique_id=1553214906]
+[node name="new_menu" type="Control" parent="." unique_id=1652319337 node_paths=PackedStringArray("scrollbar_node", "layout_node")]
 visible = false
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -40.0
-offset_bottom = 48.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ColorRect" type="ColorRect" parent="workspace/new_module_menu" unique_id=859769189]
+clip_contents = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.76862746)
+script = ExtResource("23_d3470")
+scrollbar_node = NodePath("scrollbar")
+layout_node = NodePath("modular_layout")
 
-[node name="arithmatic" parent="workspace/new_module_menu" unique_id=819872096 instance=ExtResource("22_jykjx")]
+[node name="new_menu_close_button" parent="new_menu" unique_id=1117485602 instance=ExtResource("12_p8yu3")]
 layout_mode = 0
-offset_left = 2.0
 offset_top = 2.0
-offset_right = 60.0
-offset_bottom = 25.0
+offset_right = 24.0
+offset_bottom = 14.0
+icon = ExtResource("16_babmn")
+highlighted = true
+palette = ExtResource("17_7ofq1")
+shape = ExtResource("17_ww3cs")
+
+[node name="scrollbar" parent="new_menu" unique_id=1652319339 instance=ExtResource("16_qmg6p")]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 25.0
+offset_top = -49.0
+offset_right = -1.0
+offset_bottom = -39.0
+thumb_size = Vector2(36, 10)
+thumb_position = Vector2(0, 0)
+palette = ExtResource("17_p8yu3")
+shape = ExtResource("18_p8yu3")
+
+[node name="modular_layout" parent="new_menu" unique_id=330153263 instance=ExtResource("7_7ofq1")]
+layout_mode = 1
+
+[node name="arithmatic" parent="new_menu/modular_layout" unique_id=819872096 instance=ExtResource("22_jykjx")]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 47.0
+offset_right = 65.0
+offset_bottom = 70.0
 module = ExtResource("6_ww3cs")
 
-[node name="envelope" parent="workspace/new_module_menu" unique_id=301317641 instance=ExtResource("22_jykjx")]
+[node name="envelope" parent="new_menu/modular_layout" unique_id=301317641 instance=ExtResource("22_jykjx")]
 layout_mode = 0
-offset_left = 2.0
-offset_top = 27.0
-offset_right = 76.0
-offset_bottom = 66.0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 81.0
 module = ExtResource("5_babmn")
 
-[node name="envelope2" parent="workspace/new_module_menu" unique_id=1608880813 instance=ExtResource("22_jykjx")]
+[node name="oscillator" parent="new_menu/modular_layout" unique_id=1608880813 instance=ExtResource("22_jykjx")]
 layout_mode = 0
-offset_left = 62.0
-offset_top = 2.0
-offset_right = 104.0
-offset_bottom = 25.0
+offset_left = 88.0
+offset_top = 8.0
+offset_right = 130.0
+offset_bottom = 31.0
 module = ExtResource("4_p8yu3")
 
-[connection signal="pressed" from="workspace/new_module" to="." method="_on_new_module_button_pressed"]
-[connection signal="thumb_position_changed" from="workspace/scrollbar" to="." method="_on_thumb_position_changed"]
+[connection signal="pressed" from="workspace/new_menu_open_button" to="." method="_on_new_menu_open_button_pressed"]
+[connection signal="thumb_position_changed" from="workspace/scrollbar" to="workspace" method="_on_thumb_position_changed"]
+[connection signal="pressed" from="new_menu/new_menu_close_button" to="." method="_on_new_menu_close_button_pressed"]
+[connection signal="thumb_position_changed" from="new_menu/scrollbar" to="new_menu" method="_on_thumb_position_changed"]

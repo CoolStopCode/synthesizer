@@ -54,10 +54,7 @@ grow_vertical = 2
 
 [node name="stage" parent="." unique_id=1342845703 node_paths=PackedStringArray("audio") instance=ExtResource("2_i5pqe")]
 layout_mode = 1
-offset_left = 2.0
-offset_top = 2.0
-offset_right = -48.0
-offset_bottom = -2.0
+offset_right = -46.0
 audio = NodePath("../ModularAudioMode")
 
 [node name="ModularAudioMode" type="AudioStreamPlayer" parent="." unique_id=1496644709]
